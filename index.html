@@ -210,9 +210,6 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2.5">
             <h1 id="heroTitle" class="text-2xl sm:text-4xl font-bold tracking-tight leading-none">iPhone 18 Pro Max</h1>
-            <span class="sync-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-              ✓ ĐỒNG BỘ HARAVAN · TỒN NGOÀI
-            </span>
           </div>
           <!-- Spec & Status Pills -->
           <div id="heroPills" class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px]"></div>
@@ -323,7 +320,7 @@
         name: 'iPhone 18 Pro Max',
         shortName: '18 Pro Max',
         img: './assets/do.webp',
-        specs: ['Màn 6.9" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion', 'BH 1 đổi 1'],
+        specs: ['Màn 6.9" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion'],
         url: 'https://hoangphat360.vn/products/iphone-18-pro-max-256gb',
         colors: [
           { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
@@ -365,7 +362,7 @@
         name: 'iPhone 18 Pro',
         shortName: '18 Pro',
         img: './assets/xanh.webp',
-        specs: ['Màn 6.3" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion', 'BH 1 đổi 1'],
+        specs: ['Màn 6.3" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion'],
         url: 'https://hoangphat360.vn/products/iphone-18-pro-1tb',
         colors: [
           { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
@@ -709,15 +706,6 @@
         applyTo: 'all',
         expires: '2026-12-25',
         accent: 'cyan',
-      },
-      {
-        id: 'km-bh-1doi1',
-        icon: '🛡️',
-        title: 'Bảo hành 1 đổi 1',
-        detail: 'Hỗ trợ đổi siêu tốc · Thu cũ trợ giá đến 2.000.000₫',
-        applyTo: 'all',
-        expires: null,
-        accent: 'emerald',
       },
     ];
 
@@ -1169,7 +1157,7 @@
         `• Giá ưu đãi: ${fmtFull(price)} (${status})`,
         `• Trả góp: trả trước chỉ từ ${down.toLocaleString('vi-VN')} ₫ (${Math.round(state.downRatio * 100)}%)`,
         ...getActivePromosForModel(ctx.model.id).filter(p => p.expires).map(p => `• ${p.icon} ${p.title}: ${p.detail}`),
-        `• Thu cũ lên đời trợ giá cao · Bảo hành 1 đổi 1`,
+        `• Thu cũ lên đời trợ giá cao`,
         `📍 Hoàng Phát 360: 358-360 Trần Hưng Đạo Q.5 | 114 Tôn Thất Tùng Q.1 | 485A Nguyễn Thị Thập Q.7`,
         `☎️ Hotline: 1900.2018`
       ].join('\n');
