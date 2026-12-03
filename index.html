@@ -124,6 +124,20 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .anim-up { animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    body.theme-light .header-divider { background: rgba(15, 23, 42, 0.14); }
+    body.theme-light .sync-badge { background: rgba(16, 185, 129, 0.12); color: #047857; border-color: rgba(16, 185, 129, 0.35); }
+    body.theme-light #modalCard { background: #ffffff; color: #0f172a; border-color: rgba(15, 23, 42, 0.10); }
+    body.theme-light #modalCard .border-white\/10 { border-color: rgba(15, 23, 42, 0.08); }
+    body.theme-light #modalCard .bg-white\/5 { background: #f8fafc; }
+    body.theme-light #modalCard .bg-white\/10 { background: #f1f5f9; color: #334155; }
+    body.theme-light #modalCard .bg-black\/25 { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); }
+    body.theme-light #modalCard .text-slate-400 { color: #64748b; }
+    body.theme-light #modalCard .text-slate-300 { color: #334155; }
+    body.theme-light #modalCard .text-white { color: #0f172a; }
+    body.theme-light #modalCard .text-cyan-300 { color: #0284c7; }
+    body.theme-light #modalCard #copyZaloBtn { background: #0f172a; color: #ffffff; }
+    body.theme-light #modalCard #copyZaloBtn:hover { background: #1e293b; }
+    body.theme-light #modalCard #openWebLink { background: #f1f5f9; color: #0f172a; }
   </style>
 </head>
 <body class="pb-28">
@@ -135,24 +149,26 @@
     <header class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
         <div id="liveClock" class="text-3xl sm:text-4xl font-light tracking-tight tabular leading-none">15:42</div>
-        <div class="h-8 w-px bg-white/15"></div>
+        <div class="header-divider h-8 w-px bg-white/15"></div>
         <div class="leading-tight">
-          <div class="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase opacity-90">HOANGPHAT360.VN BY TRẦN QUANG VŨ</div>
-          <div id="liveDate" class="text-[11px] tracking-[0.08em] uppercase opacity-60 mt-0.5">THỨ NĂM · 03 THÁNG 12</div>
+          <div id="liveDate" class="text-xs font-semibold tracking-[0.08em] uppercase opacity-90">THỨ NĂM · 03 THÁNG 12</div>
+          <div class="text-[9.5px] font-medium tracking-[0.12em] uppercase opacity-45 mt-0.5">HOANGPHAT360.VN BY TRẦN QUANG VŨ</div>
         </div>
       </div>
 
       <!-- Right Action Pills + 4-Dot Theme Switcher -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- 4-Dot Theme Switcher -->
-        <div class="glass-pill rounded-full px-2.5 py-1.5 flex items-center gap-2">
-          <button type="button" data-theme="cyan" class="theme-dot w-3.5 h-3.5 rounded-full bg-cyan-400 ring-2 ring-white/80 transition" title="Cyan Aurora"></button>
-          <button type="button" data-theme="purple" class="theme-dot w-3.5 h-3.5 rounded-full bg-purple-400 opacity-75 hover:opacity-100 transition" title="Purple Aurora"></button>
-          <button type="button" data-theme="amber" class="theme-dot w-3.5 h-3.5 rounded-full bg-amber-400 opacity-75 hover:opacity-100 transition" title="Amber Aurora"></button>
-          <button type="button" data-theme="light" class="theme-dot w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-400 opacity-80 hover:opacity-100 transition" title="Giao diện Sáng"></button>
+        <!-- 2-Option Theme Toggle: Tối / Sáng -->
+        <div class="glass-pill rounded-full p-0.5 flex items-center text-xs font-semibold">
+          <button type="button" id="themeDarkBtn" data-theme="dark" class="theme-btn px-3 py-1 rounded-full transition flex items-center gap-1">
+            <span>🌙</span><span>Tối</span>
+          </button>
+          <button type="button" id="themeLightBtn" data-theme="light" class="theme-btn px-3 py-1 rounded-full transition flex items-center gap-1">
+            <span>☀️</span><span>Sáng</span>
+          </button>
         </div>
 
-        <button id="refreshBtn" type="button" class="glass-pill hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5" title="Tải lại giá & tồn mới nhất từ BẢNG GIÁ 360">
+        <button id="refreshBtn" type="button" class="glass-pill hover:bg-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5" title="Tải lại giá & tồn mới nhất từ BẢNG GIÁ 360">
           <span>↻</span><span>Làm mới</span>
         </button>
         <button id="showcaseBtn" type="button" class="glass-pill hover:bg-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
@@ -165,6 +181,13 @@
         <button id="editModeBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 transition">
           Sửa kho
         </button>
+        <div class="relative w-44 sm:w-52">
+          <svg class="w-3.5 h-3.5 opacity-50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Tìm nhanh: 256gb, đỏ..." class="w-full pl-8 pr-7 py-1.5 rounded-full text-xs glass-pill outline-none focus:border-cyan-400/70 transition placeholder:opacity-50" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs opacity-60 hover:opacity-100">✕</button>
+        </div>
       </div>
     </header>
 
@@ -178,7 +201,7 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2.5">
             <h1 id="heroTitle" class="text-2xl sm:text-4xl font-bold tracking-tight leading-none">iPhone 18 Pro Max</h1>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+            <span class="sync-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
               ✓ ĐỒNG BỘ HARAVAN · TỒN NGOÀI
             </span>
           </div>
@@ -187,15 +210,8 @@
         </div>
       </div>
 
-      <!-- Search + Market Filter -->
-      <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2">
-        <div class="relative w-full sm:w-64 lg:w-72">
-          <svg class="w-4 h-4 opacity-50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
-          </svg>
-          <input id="searchInput" type="text" placeholder="Tìm nhanh: 256gb, đỏ, 512..." class="w-full pl-9 pr-8 py-2 rounded-full text-xs glass-pill outline-none focus:border-cyan-400/70 transition placeholder:opacity-50" />
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs opacity-60 hover:opacity-100">✕</button>
-        </div>
+      <!-- Market Filter -->
+      <div class="flex items-center lg:justify-end">
         <div id="marketTabs" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
     </section>
@@ -209,19 +225,7 @@
     <!-- Main Liquid Glass Horizontal Matrix (Màu sắc dàn hàng ngang) -->
     <section id="cardsGrid" class="w-full"></section>
 
-    <!-- Bottom Quick Info / Legend Strip (matching laptop.hoangphat360.vn bottom bar) -->
-    <section id="legendStrip" class="glass-pill rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex flex-wrap items-center gap-4">
-        <span class="font-semibold opacity-90">Quy ước nhanh:</span>
-        <span class="inline-flex items-center gap-1.5"><strong class="tabular">39.990</strong> <span class="opacity-65">= Sẵn tại shop</span></span>
-        <span class="inline-flex items-center gap-1.5"><strong class="text-rose-400 tabular">39.500</strong> <span class="opacity-65">= Hết sẵn</span></span>
-        <span class="inline-flex items-center gap-1.5">
-          <span class="px-1.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-200 border border-cyan-400/40 text-[10px] font-bold">● Gọi</span>
-          <span class="opacity-65">= Tồn ngoài có</span>
-        </span>
-      </div>
-      <div class="opacity-65 text-[11px]">Đơn vị: nghìn đồng (39.990 = 39.990.000₫) · Bấm vào giá để copy báo giá Zalo & tính góp</div>
-    </section>
+
   </div>
 
   <!-- Floating Bottom Model Dock (EXACT laptop.hoangphat360.vn vibe!) -->
@@ -231,7 +235,7 @@
 
   <!-- Quote & Installment Modal -->
   <div id="quoteModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#0c1324] text-slate-100 border border-white/15 shadow-2xl overflow-hidden anim-up">
+    <div id="modalCard" class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#0c1324] text-slate-100 border border-white/15 shadow-2xl overflow-hidden anim-up">
       <div class="px-5 pt-5 pb-4 border-b border-white/10 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-16 h-16 shrink-0 flex items-center justify-center">
@@ -391,7 +395,7 @@
         colors: [
           { key: 'cam', img: './assets/cam.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff7ed 100%)' },
           { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #eff6ff 100%)' },
-          { key: 'bac', img: './assets/bac.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+          { key: 'bac', img: './assets/bac17.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
         ],
         markets: [
           {
@@ -412,7 +416,7 @@
         colors: [
           { key: 'cam', img: './assets/cam.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff7ed 100%)' },
           { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #eff6ff 100%)' },
-          { key: 'bac', img: './assets/bac.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+          { key: 'bac', img: './assets/bac17.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
         ],
         markets: [
           {
@@ -446,7 +450,7 @@
     const state = {
       modelId: '18pm',
       marketId: 'vn',
-      theme: 'cyan', // 'cyan' | 'purple' | 'amber' | 'light'
+      theme: (function(){ try { return localStorage.getItem('hp360_theme') || 'dark'; } catch(e){ return 'dark'; } })(),
       sellableOnly: false,
       editMode: false,
       showcase: false,
@@ -491,15 +495,19 @@
     }
 
     function applyTheme() {
+      const isLight = state.theme === 'light';
       document.body.classList.remove('theme-purple', 'theme-amber', 'theme-light');
-      if (state.theme !== 'cyan') document.body.classList.add('theme-' + state.theme);
-      document.querySelectorAll('.theme-dot').forEach(dot => {
-        const active = dot.dataset.theme === state.theme;
-        dot.classList.toggle('ring-2', active);
-        dot.classList.toggle('ring-white/90', active && state.theme !== 'light');
-        dot.classList.toggle('ring-slate-900', active && state.theme === 'light');
-        dot.classList.toggle('opacity-100', active);
-      });
+      if (isLight) document.body.classList.add('theme-light');
+      const dBtn = document.getElementById('themeDarkBtn');
+      const lBtn = document.getElementById('themeLightBtn');
+      if (isLight) {
+        lBtn.className = 'theme-btn px-3 py-1 rounded-full transition flex items-center gap-1 bg-slate-900 text-white shadow-sm';
+        dBtn.className = 'theme-btn px-3 py-1 rounded-full transition flex items-center gap-1 text-slate-600 hover:text-slate-900';
+      } else {
+        dBtn.className = 'theme-btn px-3 py-1 rounded-full transition flex items-center gap-1 bg-cyan-400 text-slate-950 font-bold shadow-[0_0_12px_rgba(34,211,238,0.35)]';
+        lBtn.className = 'theme-btn px-3 py-1 rounded-full transition flex items-center gap-1 text-slate-300 hover:text-white';
+      }
+      try { localStorage.setItem('hp360_theme', state.theme); } catch(e) {}
     }
 
     function render() {
@@ -530,7 +538,6 @@
             : 'px-3.5 py-1.5 rounded-full text-xs font-semibold border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 transition');
 
       document.getElementById('showcaseBtn').textContent = state.showcase ? 'Thoát trình chiếu' : 'Trình chiếu';
-      document.getElementById('legendStrip').classList.toggle('hidden', state.showcase);
 
       // Hero section
       document.getElementById('heroModelImg').src = model.img;
@@ -713,18 +720,35 @@
             ${retailColumnHtml}
           </div>
         </div>
-        <!-- Bottom Availability Progress Bar -->
-        <div class="glass-pill rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3 flex-1 min-w-[200px] max-w-md">
-            <div class="h-1.5 flex-1 rounded-full ${isLight ? 'bg-slate-200' : 'bg-white/15'} overflow-hidden">
-              <div class="h-full rounded-full ${isLight ? 'bg-sky-500' : 'bg-cyan-400'} transition-all duration-300" style="width:${pctReady}%"></div>
+        <!-- Hoàng Phát 360 Promotional Highlights Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-0.5">
+          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-emerald-100 text-emerald-700' : 'bg-emerald-500/20 text-emerald-300'}">🛡️</span>
+            <div class="leading-tight min-w-0">
+              <div class="text-xs font-bold truncate">Bảo hành 1 đổi 1</div>
+              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Hỗ trợ đổi siêu tốc · Mở rộng 2 năm</div>
             </div>
-            <span class="text-[11px] font-semibold opacity-80 tabular whitespace-nowrap">Sẵn sàng bán ${pctReady}%</span>
           </div>
-          <div class="flex items-center gap-3 text-xs tabular">
-            <span class="font-semibold">● ${totalIn} sẵn</span>
-            <span class="${isLight ? 'text-sky-600' : 'text-cyan-300'} font-semibold">● ${totalCall} gọi</span>
-            <span class="${isLight ? 'text-red-500' : 'text-rose-400'} font-medium">● ${totalOut} hết</span>
+          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-sky-100 text-sky-700' : 'bg-cyan-500/20 text-cyan-300'}">🔄</span>
+            <div class="leading-tight min-w-0">
+              <div class="text-xs font-bold truncate">Thu cũ lên đời</div>
+              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Trợ giá thêm đến 2.000.000₫</div>
+            </div>
+          </div>
+          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-amber-100 text-amber-700' : 'bg-amber-500/20 text-amber-300'}">💳</span>
+            <div class="leading-tight min-w-0">
+              <div class="text-xs font-bold truncate">Trả góp bao nợ xấu</div>
+              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Trả trước từ 30% · Duyệt nhanh</div>
+            </div>
+          </div>
+          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-rose-100 text-rose-700' : 'bg-rose-500/20 text-rose-300'}">🎁</span>
+            <div class="leading-tight min-w-0">
+              <div class="text-xs font-bold truncate">Combo quà tặng</div>
+              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Sạc nhanh · Ốp lưng · Cường lực</div>
+            </div>
           </div>
         </div>
       ` : `
@@ -802,7 +826,7 @@
 
       const priceEl = document.getElementById('modalPrice');
       priceEl.textContent = fmtFull(price);
-      priceEl.className = `text-2xl font-extrabold tabular mt-0.5 ${inStock ? 'text-white' : 'text-rose-400'}`;
+      priceEl.className = `text-2xl font-extrabold tabular mt-0.5 ${inStock ? (state.theme === 'light' ? 'text-slate-900' : 'text-white') : (state.theme === 'light' ? 'text-red-600' : 'text-rose-400')}`;
 
       const rWrap = document.getElementById('modalRetailWrap');
       if (ctx.row.retail && ctx.row.retail > price) {
@@ -881,8 +905,8 @@
     }
 
     // Bindings
-    document.querySelectorAll('.theme-dot').forEach(dot => {
-      dot.addEventListener('click', () => { state.theme = dot.dataset.theme; render(); });
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => { state.theme = btn.dataset.theme; render(); });
     });
     document.getElementById('sellableOnlyBtn').addEventListener('click', () => { state.sellableOnly = !state.sellableOnly; render(); });
     document.getElementById('editModeBtn').addEventListener('click', () => { state.editMode = !state.editMode; render(); });
@@ -915,7 +939,6 @@
       btn.addEventListener('click', () => { state.downRatio = Number(btn.dataset.down); if (state.activeSku) updateDownCalc(state.activeSku.entry[0]); });
     });
     document.getElementById('copyZaloBtn').addEventListener('click', copyZalo);
-
 
     // =========================================================================
     // KẾT NỐI LIVE GOOGLE SHEET "BẢNG GIÁ 360" (DÁN LINK WEB APP APPS SCRIPT VÀO ĐÂY)
