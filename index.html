@@ -149,7 +149,7 @@
     body.theme-light #modalCard #openWebLink { background: #f1f5f9; color: #0f172a; }
   </style>
 </head>
-<body class="pb-28">
+<body class="pb-32">
   <div class="aurora-bg"></div>
 
   <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-5">
@@ -194,31 +194,30 @@
           <svg class="w-3.5 h-3.5 opacity-50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
           </svg>
-          <input id="searchInput" type="text" placeholder="Tìm nhanh: 256gb, đỏ..." class="w-full pl-8 pr-7 py-1.5 rounded-full text-xs glass-pill outline-none focus:border-cyan-400/70 transition placeholder:opacity-50" />
+          <input id="searchInput" type="text" placeholder="Tìm máy: 16pm, 15pm, 256..." class="w-full pl-8 pr-7 py-1.5 rounded-full text-xs glass-pill outline-none focus:border-cyan-400/70 transition placeholder:opacity-50" autocomplete="off" />
           <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs opacity-60 hover:opacity-100">✕</button>
+          <div id="searchDropdown" class="hidden absolute right-0 top-full mt-2 w-72 rounded-2xl dock p-1.5 z-50 space-y-1 max-h-80 overflow-y-auto"></div>
         </div>
       </div>
     </header>
 
-    <!-- Model Hero Header + Product Photo + Search -->
-    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
-      <div class="flex items-center gap-4">
-        <!-- Floating Product Photo Showcase -->
-        <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
-          <img id="heroModelImg" src="./assets/do.webp" alt="iPhone" class="phone-cutout w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)]" />
-        </div>
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h1 id="heroTitle" class="text-2xl sm:text-4xl font-bold tracking-tight leading-none">iPhone 18 Pro Max</h1>
-          </div>
-          <!-- Spec & Status Pills -->
-          <div id="heroPills" class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px]"></div>
-        </div>
+    <!-- Model Hero Header: Name + (Màn & Chip) on Row 1, Market Tabs (VN / LL / Like New) on Row 2 -->
+    <section class="flex items-center gap-4 pt-1">
+      <!-- Floating Product Photo Showcase -->
+      <div class="w-18 h-18 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center">
+        <img id="heroModelImg" src="./assets/do.webp" alt="iPhone" class="phone-cutout w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)]" />
       </div>
-
-      <!-- Market Filter -->
-      <div class="flex items-center lg:justify-end">
-        <div id="marketTabs" class="flex flex-wrap items-center gap-1.5"></div>
+      <div class="min-w-0 flex-1">
+        <!-- Row 1: Model Name + Màn & Chip pills inline -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="openPickerBtn" class="group flex items-center gap-2 text-left cursor-pointer hover:opacity-90 transition" title="Bấm để chọn nhanh tất cả dòng máy">
+            <h1 id="heroTitle" class="text-2xl sm:text-3xl font-bold tracking-tight leading-none">iPhone 18 Pro Max</h1>
+            <span class="w-6 h-6 rounded-full glass-pill flex items-center justify-center text-[11px] opacity-70 group-hover:opacity-100 transition">▾</span>
+          </button>
+          <div id="heroPills" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+        </div>
+        <!-- Row 2: Market / Type Tabs (VN, LL, ZA, Like New) directly under model name -->
+        <div id="marketTabs" class="flex flex-wrap items-center gap-1.5 mt-2.5"></div>
       </div>
     </section>
 
@@ -234,10 +233,25 @@
 
   </div>
 
-  <!-- Floating Bottom Model Dock (EXACT laptop.hoangphat360.vn vibe!) -->
-  <nav id="bottomDock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]">
-    <div class="dock rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar" id="dockItems"></div>
+  <!-- Floating Zero-Scroll Series Dock -->
+  <nav id="bottomDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 max-w-[96vw] flex flex-col items-center gap-1.5">
+    <div id="subModelBar" class="dock rounded-full px-1.5 py-1 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[94vw]"></div>
+    <div id="dockItems" class="dock rounded-full p-1 flex items-center gap-1"></div>
   </nav>
+
+  <!-- Spotlight All-Models Grid Picker Modal -->
+  <div id="pickerModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="pickerCard" class="w-full max-w-2xl rounded-3xl dock p-5 shadow-2xl anim-up max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-white/10">
+        <div>
+          <h3 class="text-base font-bold">Chọn nhanh dòng iPhone</h3>
+          <p class="text-[11px] opacity-60 mt-0.5">Bấm chọn trực tiếp — không cần trượt ngang</p>
+        </div>
+        <button id="closePickerBtn" type="button" class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-sm hover:opacity-100 opacity-75">✕</button>
+      </div>
+      <div id="pickerGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-4 overflow-y-auto"></div>
+    </div>
+  </div>
 
   <!-- Quote & Installment Modal -->
   <div id="quoteModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -320,7 +334,7 @@
         name: 'iPhone 18 Pro Max',
         shortName: '18 Pro Max',
         img: './assets/do.webp',
-        specs: ['Màn 6.9" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion'],
+        specs: ['Màn 6.9" OLED', 'Chip A20 Pro'],
         url: 'https://hoangphat360.vn/products/iphone-18-pro-max-256gb',
         colors: [
           { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
@@ -362,7 +376,7 @@
         name: 'iPhone 18 Pro',
         shortName: '18 Pro',
         img: './assets/xanh.webp',
-        specs: ['Màn 6.3" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion'],
+        specs: ['Màn 6.3" OLED', 'Chip A20 Pro'],
         url: 'https://hoangphat360.vn/products/iphone-18-pro-1tb',
         colors: [
           { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
@@ -399,15 +413,44 @@
         ]
       },
       {
+        id: 'duo',
+        name: 'iPhone Duo',
+        shortName: 'iPhone Duo',
+        img: './assets/duo-nightsky.webp',
+        specs: ['Màn hình gập', 'Chip A20 Pro'],
+        url: 'https://hoangphat360.vn/blogs/news/iphone-duo-co-gi-noi-bat-ai-nen-mua',
+        colors: [
+          { key: 'nightsky', img: './assets/duo-nightsky.webp', name: 'Night Sky', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(30,58,95,0.62) 0%, rgba(12,20,38,0.90) 100%)', gradLight: 'linear-gradient(165deg, #d5e0ee 0%, #eff4fa 42%, #ffffff 100%)' },
+          { key: 'starwhite', img: './assets/duo-starwhite.webp', name: 'Star White', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e7eaef 0%, #f8fafc 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'vn', label: 'VN (X) · Chính Hãng', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: 54990, cells: { nightsky: [[52990, true, false], [51500, false, true]], starwhite: [[52990, true, false], [51500, false, true]] } },
+              { cap: '512GB', retail: 61990, cells: { nightsky: [[58990, true, false], [57500, false, true]], starwhite: [[58990, false, true], [57500, false, true]] } },
+              { cap: '1TB', retail: 69990, cells: { nightsky: [[66990, false, true], null], starwhite: [[66990, false, true], null] } },
+            ]
+          },
+          {
+            id: 'll', label: 'Mỹ (LL) · eSIM', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { nightsky: [[49990, true, false], null], starwhite: [[49990, false, true], null] } },
+              { cap: '512GB', retail: null, cells: { nightsky: [[55990, false, true], null], starwhite: [[55990, false, true], null] } },
+            ]
+          }
+        ]
+      },
+      {
         id: '17pm',
         name: 'iPhone 17 Pro Max',
         shortName: '17 Pro Max',
-        img: './assets/cam.webp',
-        specs: ['Màn 6.9" 3000 nits', 'Chip A19 Pro', 'RAM 12GB', 'Zoom quang 8x'],
+        img: './assets/cam17.webp',
+        specs: ['Màn 6.9" 120Hz', 'Chip A19 Pro'],
         url: 'https://hoangphat360.vn/products/iphone-17-pro-max-256gb-vn-a',
         colors: [
-          { key: 'cam', img: './assets/cam.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fedcc0 0%, #fff6ed 42%, #ffffff 100%)' },
-          { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
+          { key: 'cam', img: './assets/cam17.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fedcc0 0%, #fff6ed 42%, #ffffff 100%)' },
+          { key: 'xanhdam', img: './assets/xanhdam17.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
           { key: 'bac', img: './assets/bac17.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
         ],
         markets: [
@@ -442,12 +485,12 @@
         id: '17p',
         name: 'iPhone 17 Pro',
         shortName: '17 Pro',
-        img: './assets/xanhdam.webp',
-        specs: ['Màn 6.3" 120Hz', 'Chip A19 Pro', 'RAM 12GB', 'Khung nhôm tản nhiệt'],
+        img: './assets/xanhdam17.webp',
+        specs: ['Màn 6.3" 120Hz', 'Chip A19 Pro'],
         url: 'https://hoangphat360.vn/collections/dien-thoai',
         colors: [
-          { key: 'cam', img: './assets/cam.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fedcc0 0%, #fff6ed 42%, #ffffff 100%)' },
-          { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
+          { key: 'cam', img: './assets/cam17.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fedcc0 0%, #fff6ed 42%, #ffffff 100%)' },
+          { key: 'xanhdam', img: './assets/xanhdam17.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
           { key: 'bac', img: './assets/bac17.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
         ],
         markets: [
@@ -481,21 +524,22 @@
         id: '16pm',
         name: 'iPhone 16 Pro Max',
         shortName: '16 Pro Max',
-        img: './assets/den.webp',
-        specs: ['Màn 6.9" 120Hz', 'Chip A18 Pro', 'Khung Titan', 'Đẹp 99%'],
+        img: './assets/samac16.webp',
+        specs: ['Màn 6.9" 120Hz', 'Chip A18 Pro'],
         url: 'https://hoangphat360.vn/collections/dien-thoai',
         colors: [
-          { key: 'den', img: './assets/den.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
-          { key: 'samac', img: './assets/cam.webp', name: 'Titan Sa Mạc', hex: '#c28b63', gradDark: 'linear-gradient(145deg, rgba(194,139,99,0.52) 0%, rgba(56,34,18,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f7e1ce 0%, #fdf5ee 42%, #ffffff 100%)' },
-          { key: 'trang', img: './assets/bac.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'den', img: './assets/den16.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'samac', img: './assets/samac16.webp', name: 'Titan Sa Mạc', hex: '#c28b63', gradDark: 'linear-gradient(145deg, rgba(194,139,99,0.52) 0%, rgba(56,34,18,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f7e1ce 0%, #fdf5ee 42%, #ffffff 100%)' },
+          { key: 'tunhien', img: './assets/tunhien16.webp', name: 'Titan Tự Nhiên', hex: '#a8a29e', gradDark: 'linear-gradient(145deg, rgba(168,162,158,0.45) 0%, rgba(41,37,36,0.88) 100%)', gradLight: 'linear-gradient(165deg, #e7e5e4 0%, #f5f5f4 42%, #ffffff 100%)' },
+          { key: 'trang', img: './assets/trang16.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
         ],
         markets: [
           {
             id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
             rows: [
-              { cap: '256GB', retail: null, cells: { den: [[22000, true, false], [23000, true, false]], samac: [[22000, true, false], [23000, true, false]], trang: [[22000, false, true], [23000, true, false]] } },
-              { cap: '512GB', retail: null, cells: { den: [[24500, true, false], [25500, true, false]], samac: [[24500, false, true], [25500, true, false]], trang: [[24500, false, true], [25500, false, true]] } },
-              { cap: '1TB', retail: null, cells: { den: [[26000, false, true], [27000, true, false]], samac: [[26000, false, true], [27000, false, true]], trang: [[26000, false, false], [27000, false, true]] } },
+              { cap: '256GB', retail: null, cells: { den: [[22000, true, false], [23000, true, false]], samac: [[22000, true, false], [23000, true, false]], tunhien: [[22000, true, false], [23000, true, false]], trang: [[22000, false, true], [23000, true, false]] } },
+              { cap: '512GB', retail: null, cells: { den: [[24500, true, false], [25500, true, false]], samac: [[24500, false, true], [25500, true, false]], tunhien: [[24500, true, false], [25500, false, true]], trang: [[24500, false, true], [25500, false, true]] } },
+              { cap: '1TB', retail: null, cells: { den: [[26000, false, true], [27000, true, false]], samac: [[26000, false, true], [27000, false, true]], tunhien: [[26000, false, true], [27000, false, true]], trang: [[26000, false, false], [27000, false, true]] } },
             ]
           }
         ]
@@ -504,22 +548,23 @@
         id: '16p',
         name: 'iPhone 16 Pro',
         shortName: '16 Pro',
-        img: './assets/bac.webp',
-        specs: ['Màn 6.3" 120Hz', 'Chip A18 Pro', 'Khung Titan', 'Đẹp 99%'],
+        img: './assets/tunhien16.webp',
+        specs: ['Màn 6.3" 120Hz', 'Chip A18 Pro'],
         url: 'https://hoangphat360.vn/collections/dien-thoai',
         colors: [
-          { key: 'den', img: './assets/den.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
-          { key: 'samac', img: './assets/cam.webp', name: 'Titan Sa Mạc', hex: '#c28b63', gradDark: 'linear-gradient(145deg, rgba(194,139,99,0.52) 0%, rgba(56,34,18,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f7e1ce 0%, #fdf5ee 42%, #ffffff 100%)' },
-          { key: 'trang', img: './assets/bac.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'den', img: './assets/den16.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'samac', img: './assets/samac16.webp', name: 'Titan Sa Mạc', hex: '#c28b63', gradDark: 'linear-gradient(145deg, rgba(194,139,99,0.52) 0%, rgba(56,34,18,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f7e1ce 0%, #fdf5ee 42%, #ffffff 100%)' },
+          { key: 'tunhien', img: './assets/tunhien16.webp', name: 'Titan Tự Nhiên', hex: '#a8a29e', gradDark: 'linear-gradient(145deg, rgba(168,162,158,0.45) 0%, rgba(41,37,36,0.88) 100%)', gradLight: 'linear-gradient(165deg, #e7e5e4 0%, #f5f5f4 42%, #ffffff 100%)' },
+          { key: 'trang', img: './assets/trang16.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
         ],
         markets: [
           {
             id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
             rows: [
-              { cap: '128GB', retail: null, cells: { den: [[18500, true, false], [19000, true, false]], samac: [[18500, true, false], [19000, false, true]], trang: [[18500, false, true], [19000, true, false]] } },
-              { cap: '256GB', retail: null, cells: { den: [[19500, true, false], [20500, true, false]], samac: [[19500, true, false], [20500, true, false]], trang: [[19500, false, true], [20500, true, false]] } },
-              { cap: '512GB', retail: null, cells: { den: [[21000, false, true], [22000, true, false]], samac: [[21000, false, true], [22000, false, true]], trang: [[21000, false, false], [22000, false, true]] } },
-              { cap: '1TB', retail: null, cells: { den: [[23000, false, true], [23500, false, true]], samac: [[23000, false, false], [23500, false, true]], trang: [[23000, false, false], [23500, false, false]] } },
+              { cap: '128GB', retail: null, cells: { den: [[18500, true, false], [19000, true, false]], samac: [[18500, true, false], [19000, false, true]], tunhien: [[18500, true, false], [19000, true, false]], trang: [[18500, false, true], [19000, true, false]] } },
+              { cap: '256GB', retail: null, cells: { den: [[19500, true, false], [20500, true, false]], samac: [[19500, true, false], [20500, true, false]], tunhien: [[19500, true, false], [20500, true, false]], trang: [[19500, false, true], [20500, true, false]] } },
+              { cap: '512GB', retail: null, cells: { den: [[21000, false, true], [22000, true, false]], samac: [[21000, false, true], [22000, false, true]], tunhien: [[21000, false, true], [22000, false, true]], trang: [[21000, false, false], [22000, false, true]] } },
+              { cap: '1TB', retail: null, cells: { den: [[23000, false, true], [23500, false, true]], samac: [[23000, false, false], [23500, false, true]], tunhien: [[23000, false, true], [23500, false, true]], trang: [[23000, false, false], [23500, false, false]] } },
             ]
           }
         ]
@@ -529,7 +574,7 @@
         name: 'iPhone 16 Plus',
         shortName: '16 Plus',
         img: './assets/xanh.webp',
-        specs: ['Màn 6.7" OLED', 'Chip A18', 'Pin trâu', 'VN/A & 99%'],
+        specs: ['Màn 6.7" OLED', 'Chip A18'],
         url: 'https://hoangphat360.vn/collections/dien-thoai',
         colors: [
           { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
@@ -558,7 +603,7 @@
         name: 'iPhone 16',
         shortName: '16',
         img: './assets/xanh.webp',
-        specs: ['Màn 6.1" OLED', 'Chip A18', 'Camera 48MP', 'VN/A & 99%'],
+        specs: ['Màn 6.1" OLED', 'Chip A18'],
         url: 'https://hoangphat360.vn/collections/dien-thoai',
         colors: [
           { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
@@ -584,21 +629,100 @@
         id: '15pm',
         name: 'iPhone 15 Pro Max',
         shortName: '15 Pro Max',
-        img: './assets/den.webp',
-        specs: ['Màn 6.7" 120Hz', 'Chip A17 Pro', 'Khung Titan', 'Đẹp 99%'],
+        img: './assets/tunhien15.webp',
+        specs: ['Màn 6.7" 120Hz', 'Chip A17 Pro'],
         url: 'https://hoangphat360.vn/collections/iphone-cu-2',
         colors: [
-          { key: 'den', img: './assets/den.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
-          { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Titan Xanh', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
-          { key: 'trang', img: './assets/bac.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'tunhien', img: './assets/tunhien15.webp', name: 'Titan Tự Nhiên', hex: '#a8a29e', gradDark: 'linear-gradient(145deg, rgba(168,162,158,0.45) 0%, rgba(41,37,36,0.88) 100%)', gradLight: 'linear-gradient(165deg, #e7e5e4 0%, #f5f5f4 42%, #ffffff 100%)' },
+          { key: 'xanh15', img: './assets/xanh15.webp', name: 'Titan Xanh', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
+          { key: 'trang15', img: './assets/trang15.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'den15', img: './assets/den15.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
         ],
         markets: [
           {
             id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
             rows: [
-              { cap: '256GB', retail: null, cells: { den: [[18900, true, false], [19800, true, false]], xanhdam: [[18700, true, false], [19500, true, false]], trang: [[19200, false, true], [20200, true, false]] } },
-              { cap: '512GB', retail: null, cells: { den: [[21200, true, false], [22000, true, false]], xanhdam: [[21000, false, true], [21800, false, true]], trang: [[21500, false, true], [22200, false, true]] } },
-              { cap: '1TB', retail: null, cells: { den: [[23500, false, true], [24500, false, true]], xanhdam: [[23200, false, true], null], trang: [[23800, false, false], null] } },
+              { cap: '256GB', retail: null, cells: { tunhien: [[19200, true, false], [20200, true, false]], xanh15: [[18700, true, false], [19500, true, false]], trang15: [[19200, false, true], [20200, true, false]], den15: [[18900, true, false], [19800, true, false]] } },
+              { cap: '512GB', retail: null, cells: { tunhien: [[21500, true, false], [22200, true, false]], xanh15: [[21000, false, true], [21800, false, true]], trang15: [[21500, false, true], [22200, false, true]], den15: [[21200, true, false], [22000, true, false]] } },
+              { cap: '1TB', retail: null, cells: { tunhien: [[23800, false, true], [24800, false, true]], xanh15: [[23200, false, true], null], trang15: [[23800, false, false], null], den15: [[23500, false, true], [24500, false, true]] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '15p',
+        name: 'iPhone 15 Pro',
+        shortName: '15 Pro',
+        img: './assets/xanh15.webp',
+        specs: ['Màn 6.1" 120Hz', 'Chip A17 Pro'],
+        url: 'https://hoangphat360.vn/collections/iphone-cu-2',
+        colors: [
+          { key: 'tunhien', img: './assets/tunhien15.webp', name: 'Titan Tự Nhiên', hex: '#a8a29e', gradDark: 'linear-gradient(145deg, rgba(168,162,158,0.45) 0%, rgba(41,37,36,0.88) 100%)', gradLight: 'linear-gradient(165deg, #e7e5e4 0%, #f5f5f4 42%, #ffffff 100%)' },
+          { key: 'xanh15', img: './assets/xanh15.webp', name: 'Titan Xanh', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
+          { key: 'trang15', img: './assets/trang15.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'den15', img: './assets/den15.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { tunhien: [[15500, true, false], [16200, true, false]], xanh15: [[15200, true, false], [15900, true, false]], trang15: [[15500, false, true], [16200, true, false]], den15: [[15400, true, false], [16000, true, false]] } },
+              { cap: '256GB', retail: null, cells: { tunhien: [[16800, true, false], [17500, true, false]], xanh15: [[16500, true, false], [17200, false, true]], trang15: [[16800, false, true], [17500, true, false]], den15: [[16600, true, false], [17300, true, false]] } },
+              { cap: '512GB', retail: null, cells: { tunhien: [[18500, false, true], [19200, false, true]], xanh15: [[18200, false, true], null], trang15: [[18500, false, false], null], den15: [[18400, false, true], [19000, false, true]] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '15plus',
+        name: 'iPhone 15 Plus',
+        shortName: '15 Plus',
+        img: './assets/15-hong.webp',
+        specs: ['Màn 6.7" OLED', 'Chip A16 Bionic'],
+        url: 'https://hoangphat360.vn/collections/iphone-cu-2',
+        colors: [
+          { key: 'xanh15n', img: './assets/15-xanh.webp', name: 'Xanh Dương', hex: '#bae6fd', gradDark: 'linear-gradient(145deg, rgba(56,189,248,0.45) 0%, rgba(15,35,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #d8f1fe 0%, #f0f9ff 42%, #ffffff 100%)' },
+          { key: 'hong15n', img: './assets/15-hong.webp', name: 'Hồng', hex: '#f9a8d4', gradDark: 'linear-gradient(145deg, rgba(244,114,182,0.46) 0%, rgba(65,18,45,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fce0ef 0%, #fdf2f8 42%, #ffffff 100%)' },
+          { key: 'vang15n', img: './assets/15-vang.webp', name: 'Vàng', hex: '#fde68a', gradDark: 'linear-gradient(145deg, rgba(234,179,8,0.44) 0%, rgba(60,42,10,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fef3c7 0%, #fffbeb 42%, #ffffff 100%)' },
+          { key: 'xanhla15n', img: './assets/15-xanhla.webp', name: 'Xanh Lá', hex: '#bbf7d0', gradDark: 'linear-gradient(145deg, rgba(34,197,94,0.42) 0%, rgba(14,48,28,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dcfce7 0%, #f0fdf4 42%, #ffffff 100%)' },
+          { key: 'den15n', img: './assets/15-den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xanh15n: [[14800, true, false], [15400, true, false]], hong15n: [[15000, true, false], [15600, true, false]], vang15n: [[14800, false, true], [15400, false, true]], xanhla15n: [[14800, false, true], [15400, true, false]], den15n: [[14800, true, false], [15400, true, false]] } },
+              { cap: '256GB', retail: null, cells: { xanh15n: [[16200, true, false], [16800, false, true]], hong15n: [[16400, true, false], [17000, true, false]], vang15n: [[16200, false, true], null], xanhla15n: [[16200, false, true], null], den15n: [[16200, true, false], [16800, true, false]] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '15',
+        name: 'iPhone 15',
+        shortName: 'iPhone 15',
+        img: './assets/15-xanh.webp',
+        specs: ['Màn 6.1" OLED', 'Chip A16 Bionic'],
+        url: 'https://hoangphat360.vn/collections/dien-thoai',
+        colors: [
+          { key: 'xanh15n', img: './assets/15-xanh.webp', name: 'Xanh Dương', hex: '#bae6fd', gradDark: 'linear-gradient(145deg, rgba(56,189,248,0.45) 0%, rgba(15,35,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #d8f1fe 0%, #f0f9ff 42%, #ffffff 100%)' },
+          { key: 'hong15n', img: './assets/15-hong.webp', name: 'Hồng', hex: '#f9a8d4', gradDark: 'linear-gradient(145deg, rgba(244,114,182,0.46) 0%, rgba(65,18,45,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fce0ef 0%, #fdf2f8 42%, #ffffff 100%)' },
+          { key: 'vang15n', img: './assets/15-vang.webp', name: 'Vàng', hex: '#fde68a', gradDark: 'linear-gradient(145deg, rgba(234,179,8,0.44) 0%, rgba(60,42,10,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fef3c7 0%, #fffbeb 42%, #ffffff 100%)' },
+          { key: 'xanhla15n', img: './assets/15-xanhla.webp', name: 'Xanh Lá', hex: '#bbf7d0', gradDark: 'linear-gradient(145deg, rgba(34,197,94,0.42) 0%, rgba(14,48,28,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dcfce7 0%, #f0fdf4 42%, #ffffff 100%)' },
+          { key: 'den15n', img: './assets/15-den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'vn', label: 'VN/A · Chính hãng', editions: ['New'],
+            rows: [
+              { cap: '128GB', retail: 19990, cells: { xanh15n: [[18500, true, false]], hong15n: [[18500, true, false]], vang15n: [[18500, false, true]], xanhla15n: [[18500, false, true]], den15n: [[18500, true, false]] } },
+            ]
+          },
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xanh15n: [[13200, true, false], [13800, true, false]], hong15n: [[13400, true, false], [14000, true, false]], vang15n: [[13200, false, true], [13800, false, true]], xanhla15n: [[13200, false, true], [13800, true, false]], den15n: [[13200, true, false], [13800, true, false]] } },
+              { cap: '256GB', retail: null, cells: { xanh15n: [[14500, true, false], [15000, false, true]], hong15n: [[14700, true, false], [15200, true, false]], vang15n: [[14500, false, true], null], xanhla15n: [[14500, false, true], null], den15n: [[14500, true, false], [15000, true, false]] } },
             ]
           }
         ]
@@ -607,22 +731,23 @@
         id: '14pm',
         name: 'iPhone 14 Pro Max',
         shortName: '14 Pro Max',
-        img: './assets/den.webp',
-        specs: ['Màn 6.7" 120Hz', 'Dynamic Island', 'Đẹp 99%', 'BH 6-12 tháng'],
+        img: './assets/14p-tim.webp',
+        specs: ['Màn 6.7" 120Hz', 'Chip A16 Bionic'],
         url: 'https://hoangphat360.vn/collections/iphone-cu-2',
         colors: [
-          { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
-          { key: 'tim', img: './assets/do.webp', name: 'Tím', hex: '#6b21a8', gradDark: 'linear-gradient(145deg, rgba(107,33,168,0.56) 0%, rgba(35,12,58,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ead8fc 0%, #f8f2ff 42%, #ffffff 100%)' },
-          { key: 'trang', img: './assets/bac.webp', name: 'Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'tim14p', img: './assets/14p-tim.webp', name: 'Tím', hex: '#6b21a8', gradDark: 'linear-gradient(145deg, rgba(107,33,168,0.56) 0%, rgba(35,12,58,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ead8fc 0%, #f8f2ff 42%, #ffffff 100%)' },
+          { key: 'vang14p', img: './assets/14p-vang.webp', name: 'Vàng', hex: '#d4af37', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.48) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+          { key: 'den14p', img: './assets/14p-den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'trang14p', img: './assets/14p-trang.webp', name: 'Bạc', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
         ],
         markets: [
           {
             id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
             rows: [
-              { cap: '128GB', retail: null, cells: { den: [[14500, true, false], [15000, true, false]], tim: [[14500, true, false], [15000, true, false]], trang: [[14500, false, true], [15000, true, false]] } },
-              { cap: '256GB', retail: null, cells: { den: [[15800, true, false], [16200, true, false]], tim: [[15800, true, false], [16200, false, true]], trang: [[15800, false, true], [16200, true, false]] } },
-              { cap: '512GB', retail: null, cells: { den: [[16600, false, true], [17200, true, false]], tim: [[16600, false, true], [17200, false, true]], trang: [[16600, false, false], [17200, false, true]] } },
-              { cap: '1TB', retail: null, cells: { den: [[17000, false, true], null], tim: [[17000, false, true], null], trang: [[17000, false, false], null] } },
+              { cap: '128GB', retail: null, cells: { tim14p: [[14500, true, false], [15000, true, false]], vang14p: [[14500, true, false], [15000, true, false]], den14p: [[14500, true, false], [15000, true, false]], trang14p: [[14500, false, true], [15000, true, false]] } },
+              { cap: '256GB', retail: null, cells: { tim14p: [[15800, true, false], [16200, false, true]], vang14p: [[15800, true, false], [16200, true, false]], den14p: [[15800, true, false], [16200, true, false]], trang14p: [[15800, false, true], [16200, true, false]] } },
+              { cap: '512GB', retail: null, cells: { tim14p: [[16600, false, true], [17200, false, true]], vang14p: [[16600, false, true], [17200, true, false]], den14p: [[16600, false, true], [17200, true, false]], trang14p: [[16600, false, false], [17200, false, true]] } },
+              { cap: '1TB', retail: null, cells: { tim14p: [[17000, false, true], null], vang14p: [[17000, false, true], null], den14p: [[17000, false, true], null], trang14p: [[17000, false, false], null] } },
             ]
           }
         ]
@@ -631,21 +756,72 @@
         id: '14p',
         name: 'iPhone 14 Pro',
         shortName: '14 Pro',
-        img: './assets/do.webp',
-        specs: ['Màn 6.1" 120Hz', 'Dynamic Island', 'Đẹp 99%', 'BH 6-12 tháng'],
+        img: './assets/14p-vang.webp',
+        specs: ['Màn 6.1" 120Hz', 'Chip A16 Bionic'],
         url: 'https://hoangphat360.vn/collections/iphone-cu-2',
         colors: [
-          { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
-          { key: 'tim', img: './assets/do.webp', name: 'Tím', hex: '#6b21a8', gradDark: 'linear-gradient(145deg, rgba(107,33,168,0.56) 0%, rgba(35,12,58,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ead8fc 0%, #f8f2ff 42%, #ffffff 100%)' },
-          { key: 'trang', img: './assets/bac.webp', name: 'Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'tim14p', img: './assets/14p-tim.webp', name: 'Tím', hex: '#6b21a8', gradDark: 'linear-gradient(145deg, rgba(107,33,168,0.56) 0%, rgba(35,12,58,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ead8fc 0%, #f8f2ff 42%, #ffffff 100%)' },
+          { key: 'vang14p', img: './assets/14p-vang.webp', name: 'Vàng', hex: '#d4af37', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.48) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+          { key: 'den14p', img: './assets/14p-den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'trang14p', img: './assets/14p-trang.webp', name: 'Bạc', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
         ],
         markets: [
           {
             id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
             rows: [
-              { cap: '128GB', retail: null, cells: { den: [[12300, true, false], [13000, true, false]], tim: [[12300, true, false], [13000, false, true]], trang: [[12300, false, true], [13000, true, false]] } },
-              { cap: '256GB', retail: null, cells: { den: [[13500, true, false], [14000, true, false]], tim: [[13500, false, true], [14000, true, false]], trang: [[13500, false, true], [14000, false, true]] } },
-              { cap: '512GB', retail: null, cells: { den: [[14500, false, true], null], tim: [[14500, false, true], null], trang: [[14500, false, false], null] } },
+              { cap: '128GB', retail: null, cells: { tim14p: [[12300, true, false], [13000, false, true]], vang14p: [[12300, true, false], [13000, true, false]], den14p: [[12300, true, false], [13000, true, false]], trang14p: [[12300, false, true], [13000, true, false]] } },
+              { cap: '256GB', retail: null, cells: { tim14p: [[13500, false, true], [14000, true, false]], vang14p: [[13500, true, false], [14000, true, false]], den14p: [[13500, true, false], [14000, true, false]], trang14p: [[13500, false, true], [14000, false, true]] } },
+              { cap: '512GB', retail: null, cells: { tim14p: [[14500, false, true], null], vang14p: [[14500, false, true], null], den14p: [[14500, false, true], null], trang14p: [[14500, false, false], null] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '14plus',
+        name: 'iPhone 14 Plus',
+        shortName: '14 Plus',
+        img: './assets/14-xanh.webp',
+        specs: ['Màn 6.7" OLED', 'Chip A15 Bionic'],
+        url: 'https://hoangphat360.vn/collections/iphone-cu-2',
+        colors: [
+          { key: 'xanh14', img: './assets/14-xanh.webp', name: 'Xanh', hex: '#93c5fd', gradDark: 'linear-gradient(145deg, rgba(96,165,250,0.48) 0%, rgba(18,36,68,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbeafe 0%, #eff6ff 42%, #ffffff 100%)' },
+          { key: 'den14', img: './assets/14-den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'do14', img: './assets/14-do.webp', name: 'Đỏ', hex: '#dc2626', gradDark: 'linear-gradient(145deg, rgba(220,38,38,0.52) 0%, rgba(65,14,18,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fee2e2 0%, #fef2f2 42%, #ffffff 100%)' },
+          { key: 'tim14', img: './assets/14-tim.webp', name: 'Tím', hex: '#c4b5fd', gradDark: 'linear-gradient(145deg, rgba(167,139,250,0.46) 0%, rgba(42,24,72,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ede9fe 0%, #f5f3ff 42%, #ffffff 100%)' },
+          { key: 'trang14', img: './assets/14-trang.webp', name: 'Trắng', hex: '#f1f5f9', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'vang14', img: './assets/14-vang.webp', name: 'Vàng', hex: '#fde047', gradDark: 'linear-gradient(145deg, rgba(234,179,8,0.46) 0%, rgba(60,44,10,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fef08a 0%, #fefce8 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xanh14: [[10500, true, false], null], den14: [[10500, true, false], null], do14: [[10500, false, true], null], tim14: [[10500, true, false], null], trang14: [[10500, true, false], null], vang14: [[10500, false, true], null] } },
+              { cap: '256GB', retail: null, cells: { xanh14: [[12500, true, false], null], den14: [[12500, true, false], null], do14: [[12500, false, true], null], tim14: [[12500, false, true], null], trang14: [[12500, true, false], null], vang14: [[12500, false, false], null] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '14',
+        name: 'iPhone 14',
+        shortName: 'iPhone 14',
+        img: './assets/14-tim.webp',
+        specs: ['Màn 6.1" OLED', 'Chip A15 Bionic'],
+        url: 'https://hoangphat360.vn/collections/iphone-cu-2',
+        colors: [
+          { key: 'xanh14', img: './assets/14-xanh.webp', name: 'Xanh', hex: '#93c5fd', gradDark: 'linear-gradient(145deg, rgba(96,165,250,0.48) 0%, rgba(18,36,68,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbeafe 0%, #eff6ff 42%, #ffffff 100%)' },
+          { key: 'den14', img: './assets/14-den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'do14', img: './assets/14-do.webp', name: 'Đỏ', hex: '#dc2626', gradDark: 'linear-gradient(145deg, rgba(220,38,38,0.52) 0%, rgba(65,14,18,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fee2e2 0%, #fef2f2 42%, #ffffff 100%)' },
+          { key: 'tim14', img: './assets/14-tim.webp', name: 'Tím', hex: '#c4b5fd', gradDark: 'linear-gradient(145deg, rgba(167,139,250,0.46) 0%, rgba(42,24,72,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ede9fe 0%, #f5f3ff 42%, #ffffff 100%)' },
+          { key: 'trang14', img: './assets/14-trang.webp', name: 'Trắng', hex: '#f1f5f9', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'vang14', img: './assets/14-vang.webp', name: 'Vàng', hex: '#fde047', gradDark: 'linear-gradient(145deg, rgba(234,179,8,0.46) 0%, rgba(60,44,10,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fef08a 0%, #fefce8 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xanh14: [[9900, true, false], [10200, true, false]], den14: [[9900, true, false], [10200, true, false]], do14: [[9900, false, true], [10200, false, true]], tim14: [[9900, true, false], [10200, true, false]], trang14: [[9900, true, false], [10200, true, false]], vang14: [[9900, false, true], [10200, false, true]] } },
+              { cap: '256GB', retail: null, cells: { xanh14: [[11200, true, false], [11600, false, true]], den14: [[11200, true, false], [11600, true, false]], do14: [[11200, false, true], null], tim14: [[11200, false, true], [11600, true, false]], trang14: [[11200, true, false], [11600, false, true]], vang14: [[11200, false, false], null] } },
             ]
           }
         ]
@@ -654,21 +830,46 @@
         id: '12pm',
         name: 'iPhone 12 Pro Max',
         shortName: '12 Pro Max',
-        img: './assets/xanhdam.webp',
-        specs: ['Màn 6.7" OLED', 'Đẹp 99%', 'Tặng sạc 20W + Ốp', 'BH 6-12 tháng'],
+        img: './assets/12p-xanh.webp',
+        specs: ['Màn 6.7" OLED', 'Chip A14 Bionic'],
         url: 'https://hoangphat360.vn/collections/iphone-cu-2',
         colors: [
-          { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Xanh Pacific', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
-          { key: 'den', img: './assets/den.webp', name: 'Đen Graphite', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
-          { key: 'bac', img: './assets/bac17.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'xanh12p', img: './assets/12p-xanh.webp', name: 'Xanh Pacific', hex: '#2e5c72', gradDark: 'linear-gradient(145deg, rgba(46,92,114,0.62) 0%, rgba(14,29,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cfe3ee 0%, #eef6fa 42%, #ffffff 100%)' },
+          { key: 'vang12p', img: './assets/12p-vang.webp', name: 'Vàng Gold', hex: '#e7d2a8', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.46) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+          { key: 'den12p', img: './assets/12p-den.webp', name: 'Đen Graphite', hex: '#374151', gradDark: 'linear-gradient(145deg, rgba(55,65,81,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'bac12p', img: './assets/12p-bac.webp', name: 'Bạc', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
         ],
         markets: [
           {
             id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
             rows: [
-              { cap: '128GB', retail: null, cells: { xanhdam: [[10500, true, false], null], den: [[10500, true, false], null], bac: [[10500, false, true], null] } },
-              { cap: '256GB', retail: null, cells: { xanhdam: [[11500, true, false], null], den: [[11500, true, false], null], bac: [[11500, true, false], null] } },
-              { cap: '512GB', retail: null, cells: { xanhdam: [[12000, false, true], null], den: [[12000, false, true], null], bac: [[12000, false, false], null] } },
+              { cap: '128GB', retail: null, cells: { xanh12p: [[10500, true, false], null], vang12p: [[10500, true, false], null], den12p: [[10500, true, false], null], bac12p: [[10500, false, true], null] } },
+              { cap: '256GB', retail: null, cells: { xanh12p: [[11500, true, false], null], vang12p: [[11500, true, false], null], den12p: [[11500, true, false], null], bac12p: [[11500, true, false], null] } },
+              { cap: '512GB', retail: null, cells: { xanh12p: [[12000, false, true], null], vang12p: [[12000, false, true], null], den12p: [[12000, false, true], null], bac12p: [[12000, false, false], null] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '12p',
+        name: 'iPhone 12 Pro',
+        shortName: '12 Pro',
+        img: './assets/12p-vang.webp',
+        specs: ['Màn 6.1" OLED', 'Chip A14 Bionic'],
+        url: 'https://hoangphat360.vn/collections/iphone-cu-2',
+        colors: [
+          { key: 'xanh12p', img: './assets/12p-xanh.webp', name: 'Xanh Pacific', hex: '#2e5c72', gradDark: 'linear-gradient(145deg, rgba(46,92,114,0.62) 0%, rgba(14,29,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cfe3ee 0%, #eef6fa 42%, #ffffff 100%)' },
+          { key: 'vang12p', img: './assets/12p-vang.webp', name: 'Vàng Gold', hex: '#e7d2a8', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.46) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+          { key: 'den12p', img: './assets/12p-den.webp', name: 'Đen Graphite', hex: '#374151', gradDark: 'linear-gradient(145deg, rgba(55,65,81,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'bac12p', img: './assets/12p-bac.webp', name: 'Bạc', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xanh12p: [[8500, true, false], null], vang12p: [[8500, true, false], null], den12p: [[8500, true, false], null], bac12p: [[8500, false, true], null] } },
+              { cap: '256GB', retail: null, cells: { xanh12p: [[9200, true, false], null], vang12p: [[9200, true, false], null], den12p: [[9200, true, false], null], bac12p: [[9200, false, true], null] } },
+              { cap: '512GB', retail: null, cells: { xanh12p: [[9800, false, true], null], vang12p: [[9800, false, true], null], den12p: [[9800, false, true], null], bac12p: [[9800, false, false], null] } },
             ]
           }
         ]
@@ -681,20 +882,22 @@
     // =========================================================================
     const PROMOS = [
       {
-        id: 'km-300k-14-15pm',
+        id: 'km-300k-14-15pm-ln',
         icon: '🔥',
         title: 'Giảm ngay 300K',
-        detail: 'Áp dụng iPhone 14 Pro Max & 15 Pro Max · Hết 25/12',
+        detail: 'Áp dụng 14 Pro Max & 15 Pro Max Like New · Hết 25/12',
         applyTo: ['14pm', '15pm'],
+        markets: ['likenew'],
         expires: '2026-12-25',
         accent: 'rose',
       },
       {
-        id: 'km-500k-14-15pm',
+        id: 'km-500k-16-17pm-ln',
         icon: '⚡',
         title: 'Giảm ngay 500K',
-        detail: 'Áp dụng iPhone 14 Pro Max & 15 Pro Max · Hết 25/12',
-        applyTo: ['14pm', '15pm'],
+        detail: 'Áp dụng 16 Pro Max & 17 Pro Max Like New · Hết 25/12',
+        applyTo: ['16pm', '17pm'],
+        markets: ['likenew'],
         expires: '2026-12-25',
         accent: 'amber',
       },
@@ -704,12 +907,13 @@
         title: 'Tặng túi vải HP360',
         detail: 'Khi mua kèm gói bảo hành · Áp dụng toàn bộ đến hết 25/12',
         applyTo: 'all',
+        markets: null,
         expires: '2026-12-25',
         accent: 'cyan',
       },
     ];
 
-    function getActivePromosForModel(modelId) {
+    function getActivePromosForModel(modelId, marketId) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       return PROMOS.filter(p => {
@@ -717,12 +921,15 @@
           const exp = new Date(p.expires + 'T23:59:59');
           if (today > exp) return false;
         }
-        return p.applyTo === 'all' || (Array.isArray(p.applyTo) && p.applyTo.includes(modelId));
+        const modelOk = p.applyTo === 'all' || (Array.isArray(p.applyTo) && p.applyTo.includes(modelId));
+        if (!modelOk) return false;
+        if (marketId && Array.isArray(p.markets) && !p.markets.includes(marketId)) return false;
+        return true;
       });
     }
 
     function hasSpecialPromo(modelId) {
-      return getActivePromosForModel(modelId).some(p => p.applyTo !== 'all');
+      return getActivePromosForModel(modelId, null).some(p => p.applyTo !== 'all');
     }
 
     const state = {
@@ -820,7 +1027,7 @@
       // Hero section
       document.getElementById('heroModelImg').src = model.img;
       document.getElementById('heroTitle').textContent = model.name;
-      document.getElementById('heroPills').innerHTML = model.specs.map(sp =>
+      document.getElementById('heroPills').innerHTML = (model.specs || []).slice(0, 2).map(sp =>
         `<span class="glass-pill px-2.5 py-1 rounded-full opacity-85 font-medium">${sp}</span>`
       ).join('');
 
@@ -987,7 +1194,7 @@
         </div>
       ` : '';
 
-      const activePromos = getActivePromosForModel(model.id);
+      const activePromos = getActivePromosForModel(model.id, market.id);
       const totalSkus = totalIn + totalCall + totalOut;
       const pctReady = totalSkus ? Math.round(((totalIn + totalCall) / totalSkus) * 100) : 0;
 
@@ -1062,31 +1269,106 @@
         });
       });
 
-      // Render Floating Bottom Dock with Product Thumbnails
-      const dock = document.getElementById('dockItems');
-      dock.innerHTML = MODELS.map(m => {
+      // Helper: Extract series key ("18", "17", "16", "15", "14", "12")
+      function getSeriesKey(m) {
+        if (/duo/i.test(m.name || '')) return '18';
+        if (/air/i.test(m.name || '')) return '17';
+        const match = String(m.name || '').match(/iPhone\s+(\d+)/i);
+        return match ? match[1] : 'Khác';
+      }
+      function selectModel(mId) {
+        state.modelId = mId;
+        const nextModel = getCurrentModel();
+        if (!nextModel.markets.some(x => x.id === state.marketId)) {
+          state.marketId = nextModel.markets[0].id;
+        }
+        document.getElementById('pickerModal').classList.add('hidden');
+        document.getElementById('searchDropdown').classList.add('hidden');
+        render();
+      }
+
+      // 1. Series Tabs (Zero-scroll bottom bar)
+      const seriesList = [];
+      for (const m of MODELS) {
+        const sk = getSeriesKey(m);
+        if (!seriesList.includes(sk)) seriesList.push(sk);
+      }
+      const activeSeries = getSeriesKey(model);
+      const seriesModels = MODELS.filter(m => getSeriesKey(m) === activeSeries);
+
+      // 2. Sub-model pills for the active series (right above series dock)
+      const subBar = document.getElementById('subModelBar');
+      subBar.innerHTML = seriesModels.map(m => {
         const active = m.id === model.id;
         return `
-          <button type="button" data-model="${m.id}" class="dock-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
+          <button type="button" data-model="${m.id}" class="sub-model-btn shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
             active
-              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/50 shadow-[0_0_18px_rgba(34,211,238,0.28)]')
+              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/50')
               : 'opacity-75 hover:opacity-100'
           }">
-            <img src="${m.img}" alt="${m.shortName}" class="w-6 h-6 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" />
-            <span>${m.shortName}</span>${hasSpecialPromo(m.id) ? `<span class="px-1 py-[1px] rounded text-[8.5px] font-extrabold ${isLight ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950'}">KM</span>` : ''}
+            <img src="${m.img}" alt="${m.shortName}" class="w-4 h-4 object-contain" />
+            <span>${m.shortName}</span>${hasSpecialPromo(m.id) ? `<span class="px-1 py-[1px] rounded text-[8px] font-extrabold ${isLight ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950'}">KM</span>` : ''}
           </button>
         `;
       }).join('');
-      dock.querySelectorAll('.dock-btn').forEach(btn => {
+      subBar.querySelectorAll('.sub-model-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectModel(btn.dataset.model));
+      });
+
+      // 3. Main Series Dock (always fits on 1 screen, zero horizontal scrolling!)
+      const dock = document.getElementById('dockItems');
+      dock.innerHTML = seriesList.map(sk => {
+        const active = sk === activeSeries;
+        const seriesHasKm = MODELS.some(m => getSeriesKey(m) === sk && hasSpecialPromo(m.id));
+        return `
+          <button type="button" data-series="${sk}" class="series-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1 ${
+            active
+              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)]')
+              : 'opacity-75 hover:opacity-100'
+          }">
+            <span>${sk} Series</span>${seriesHasKm ? `<span class="w-1.5 h-1.5 rounded-full ${active ? (isLight ? 'bg-rose-400' : 'bg-slate-950') : 'bg-amber-400'}"></span>` : ''}
+          </button>
+        `;
+      }).join('') + `
+        <button type="button" id="dockAllBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold opacity-80 hover:opacity-100 transition border-l ${isLight ? 'border-slate-200' : 'border-white/15'} ml-0.5 pl-3">
+          ☰ Tất cả
+        </button>
+      `;
+
+      dock.querySelectorAll('.series-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.modelId = btn.dataset.model;
-          const nextModel = getCurrentModel();
-          if (!nextModel.markets.some(x => x.id === state.marketId)) {
-            state.marketId = nextModel.markets[0].id;
-          }
-          render();
+          const firstInSeries = MODELS.find(m => getSeriesKey(m) === btn.dataset.series);
+          if (firstInSeries) selectModel(firstInSeries.id);
         });
       });
+      document.getElementById('dockAllBtn').addEventListener('click', () => openPickerModal());
+
+      // 4. Populate Spotlight Grid Picker Modal
+      function openPickerModal() {
+        const pGrid = document.getElementById('pickerGrid');
+        pGrid.innerHTML = MODELS.map(m => {
+          const active = m.id === model.id;
+          return `
+            <button type="button" data-model="${m.id}" class="pick-item rounded-2xl p-3 border text-center flex flex-col items-center gap-2 transition cursor-pointer ${
+              active
+                ? (isLight ? 'bg-slate-900 text-white border-slate-900' : 'bg-cyan-400/20 border-cyan-400/60 text-white')
+                : (isLight ? 'bg-white hover:bg-slate-50 border-slate-200 text-slate-900' : 'bg-white/5 hover:bg-white/12 border-white/10 text-slate-100')
+            }">
+              <img src="${m.img}" alt="${m.shortName}" class="h-14 w-auto object-contain phone-cutout" />
+              <div class="text-xs font-bold leading-tight flex items-center justify-center gap-1 flex-wrap">
+                <span>${m.shortName}</span>
+                ${hasSpecialPromo(m.id) ? `<span class="px-1 py-[1px] rounded text-[8.5px] font-extrabold ${isLight ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950'}">KM</span>` : ''}
+              </div>
+            </button>
+          `;
+        }).join('');
+        pGrid.querySelectorAll('.pick-item').forEach(btn => {
+          btn.addEventListener('click', () => selectModel(btn.dataset.model));
+        });
+        document.getElementById('pickerModal').classList.remove('hidden');
+      }
+      window.__hp360OpenPicker = openPickerModal;
+      window.__hp360SelectModel = selectModel;
     }
 
     function openQuoteModal() {
@@ -1156,7 +1438,7 @@
         `• Phiên bản: ${ctx.market.label} (${edition})`,
         `• Giá ưu đãi: ${fmtFull(price)} (${status})`,
         `• Trả góp: trả trước chỉ từ ${down.toLocaleString('vi-VN')} ₫ (${Math.round(state.downRatio * 100)}%)`,
-        ...getActivePromosForModel(ctx.model.id).filter(p => p.expires).map(p => `• ${p.icon} ${p.title}: ${p.detail}`),
+        ...getActivePromosForModel(ctx.model.id, ctx.market.id).filter(p => p.expires).map(p => `• ${p.icon} ${p.title}: ${p.detail}`),
         `• Thu cũ lên đời trợ giá cao`,
         `📍 Hoàng Phát 360: 358-360 Trần Hưng Đạo Q.5 | 114 Tôn Thất Tùng Q.1 | 485A Nguyễn Thị Thập Q.7`,
         `☎️ Hotline: 1900.2018`
@@ -1196,16 +1478,64 @@
 
     const searchEl = document.getElementById('searchInput');
     const clearEl = document.getElementById('clearSearchBtn');
+    function updateSearchDropdown(raw) {
+      const dd = document.getElementById('searchDropdown');
+      const term = raw.trim().toLowerCase().replace(/\s+/g, '');
+      if (!term) { dd.classList.add('hidden'); return; }
+      const hits = MODELS.filter(m => {
+        const normName = m.name.toLowerCase().replace(/\s+/g, '');
+        const normId = m.id.toLowerCase();
+        return normName.includes(term) || normId.includes(term);
+      });
+      if (!hits.length) { dd.classList.add('hidden'); return; }
+      dd.innerHTML = hits.slice(0, 8).map(m => `
+        <button type="button" data-model="${m.id}" class="dd-item w-full px-2.5 py-2 rounded-xl hover:bg-white/10 flex items-center gap-2.5 text-left transition">
+          <img src="${m.img}" alt="${m.shortName}" class="w-7 h-7 object-contain shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold truncate">${m.name}</div>
+            <div class="text-[10px] opacity-60 truncate">${m.markets.map(x => x.label.split('·')[0].trim()).join(' · ')}</div>
+          </div>
+          ${hasSpecialPromo(m.id) ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-400 text-slate-950">KM</span>' : ''}
+        </button>
+      `).join('');
+      dd.classList.remove('hidden');
+      dd.querySelectorAll('.dd-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.search = '';
+          searchEl.value = '';
+          clearEl.classList.add('hidden');
+          if (window.__hp360SelectModel) window.__hp360SelectModel(btn.dataset.model);
+        });
+      });
+    }
+
     searchEl.addEventListener('input', (e) => {
       state.search = e.target.value;
       clearEl.classList.toggle('hidden', !state.search);
+      updateSearchDropdown(state.search);
       render();
+    });
+    searchEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const firstHit = document.querySelector('#searchDropdown .dd-item');
+        if (firstHit) firstHit.click();
+      }
     });
     clearEl.addEventListener('click', () => {
       state.search = '';
       searchEl.value = '';
       clearEl.classList.add('hidden');
+      document.getElementById('searchDropdown').classList.add('hidden');
       render();
+    });
+    document.getElementById('openPickerBtn').addEventListener('click', () => {
+      if (window.__hp360OpenPicker) window.__hp360OpenPicker();
+    });
+    document.getElementById('closePickerBtn').addEventListener('click', () => {
+      document.getElementById('pickerModal').classList.add('hidden');
+    });
+    document.getElementById('pickerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'pickerModal') document.getElementById('pickerModal').classList.add('hidden');
     });
 
     document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('quoteModal').classList.add('hidden'));
@@ -1230,11 +1560,11 @@
       'đen': { hex: '#1e293b', img: './assets/den.webp', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
       'đỏ': { hex: '#9f1239', img: './assets/do.webp', gradDark: 'linear-gradient(145deg, rgba(159,18,57,0.58) 0%, rgba(45,10,24,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f9d5e2 0%, #fff1f4 42%, #ffffff 100%)' },
       'xanh glacier': { hex: '#0284c7', img: './assets/xanh.webp', gradDark: 'linear-gradient(145deg, rgba(2,132,199,0.56) 0%, rgba(12,35,64,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cce9fc 0%, #eef8ff 42%, #ffffff 100%)' },
-      'xanh đậm': { hex: '#1d4ed8', img: './assets/xanhdam.webp', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
+      'xanh đậm': { hex: '#1d4ed8', img: './assets/xanhdam17.webp', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
       'xanh': { hex: '#0284c7', img: './assets/xanh.webp', gradDark: 'linear-gradient(145deg, rgba(2,132,199,0.56) 0%, rgba(12,35,64,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cce9fc 0%, #eef8ff 42%, #ffffff 100%)' },
       'bạc': { hex: '#cbd5e1', img: './assets/bac.webp', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
       'trắng': { hex: '#e2e8f0', img: './assets/bac.webp', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
-      'cam': { hex: '#ea580c', img: './assets/cam.webp', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fedcc0 0%, #fff6ed 42%, #ffffff 100%)' },
+      'cam': { hex: '#ea580c', img: './assets/cam17.webp', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fedcc0 0%, #fff6ed 42%, #ffffff 100%)' },
     };
 
     function resolveColorStyle(name) {
