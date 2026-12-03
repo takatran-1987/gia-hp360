@@ -177,7 +177,7 @@ function parseIphoneV2Sheet_(values, fontColors) {
     const ed1 = colorCols.length ? String(row[colorCols[0].actCol] || 'Active').trim() || 'Active' : 'Active';
     currentMarket = {
       id: colA.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      label: colA,
+      label: (/^ZA/i.test(colA) && /18\s*Pro/i.test(currentModel.name)) ? 'ZA · 1 eSIM + 1 SIM VL' : colA,
       editions: [ed0, ed1],
       rows: [],
     };
