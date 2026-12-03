@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giá Hoàng Phát 360 · gia.hoangphat360.vn</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #060912;
+      --aurora-1: rgba(6, 182, 212, 0.34);
+      --aurora-2: rgba(99, 102, 241, 0.28);
+      --aurora-3: rgba(168, 85, 247, 0.24);
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.16);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-border: rgba(255, 255, 255, 0.13);
+      --dock-bg: rgba(10, 15, 28, 0.78);
+    }
+    body.theme-purple {
+      --aurora-1: rgba(168, 85, 247, 0.36);
+      --aurora-2: rgba(59, 130, 246, 0.26);
+      --aurora-3: rgba(236, 72, 153, 0.22);
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.18);
+    }
+    body.theme-amber {
+      --aurora-1: rgba(245, 158, 11, 0.30);
+      --aurora-2: rgba(234, 88, 12, 0.24);
+      --aurora-3: rgba(168, 85, 247, 0.20);
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+    }
+    body.theme-light {
+      --bg-base: #f2f5fa;
+      --aurora-1: rgba(56, 189, 248, 0.20);
+      --aurora-2: rgba(129, 140, 248, 0.16);
+      --aurora-3: rgba(244, 114, 182, 0.12);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --pill-bg: rgba(255, 255, 255, 0.75);
+      --pill-border: rgba(15, 23, 42, 0.10);
+      --dock-bg: rgba(255, 255, 255, 0.86);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 42% at 22% -6%, var(--aurora-1), transparent 70%),
+        radial-gradient(ellipse 56% 40% at 78% 4%, var(--aurora-2), transparent 68%),
+        radial-gradient(ellipse 50% 36% at 50% 100%, var(--aurora-3), transparent 70%);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .glass-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+    body.theme-light .glass-card {
+      border-color: rgba(15, 23, 42, 0.09);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+    }
+    .sku-tile {
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .sku-tile:hover {
+      transform: translateY(-1px);
+    }
+    .dock {
+      background: var(--dock-bg);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    body.theme-light .dock {
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+    }
+    .swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      display: inline-block;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.45), 0 0 0 1.5px rgba(255,255,255,0.28);
+      flex-shrink: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-up { animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="pb-28">
+  <div class="aurora-bg"></div>
+
+  <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-5">
+
+    <!-- Top Brand & Clock Bar (WinDesk / laptop.hoangphat360.vn signature) -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div id="liveClock" class="text-3xl sm:text-4xl font-light tracking-tight tabular leading-none">15:42</div>
+        <div class="h-8 w-px bg-white/15"></div>
+        <div class="leading-tight">
+          <div class="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase opacity-90">HOANGPHAT360.VN BY TRẦN QUANG VŨ</div>
+          <div id="liveDate" class="text-[11px] tracking-[0.08em] uppercase opacity-60 mt-0.5">THỨ NĂM · 03 THÁNG 12</div>
+        </div>
+      </div>
+
+      <!-- Right Action Pills + 4-Dot Theme Switcher -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 4-Dot Theme Switcher -->
+        <div class="glass-pill rounded-full px-2.5 py-1.5 flex items-center gap-2">
+          <button type="button" data-theme="cyan" class="theme-dot w-3.5 h-3.5 rounded-full bg-cyan-400 ring-2 ring-white/80 transition" title="Cyan Aurora"></button>
+          <button type="button" data-theme="purple" class="theme-dot w-3.5 h-3.5 rounded-full bg-purple-400 opacity-75 hover:opacity-100 transition" title="Purple Aurora"></button>
+          <button type="button" data-theme="amber" class="theme-dot w-3.5 h-3.5 rounded-full bg-amber-400 opacity-75 hover:opacity-100 transition" title="Amber Aurora"></button>
+          <button type="button" data-theme="light" class="theme-dot w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-400 opacity-80 hover:opacity-100 transition" title="Giao diện Sáng"></button>
+        </div>
+
+        <button id="refreshBtn" type="button" class="glass-pill hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5" title="Tải lại giá & tồn mới nhất từ BẢNG GIÁ 360">
+          <span>↻</span><span>Làm mới</span>
+        </button>
+        <button id="showcaseBtn" type="button" class="glass-pill hover:bg-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
+          Trình chiếu
+        </button>
+        <button id="sellableOnlyBtn" type="button" class="glass-pill hover:bg-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5">
+          <span id="sellableDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Chỉ bán được</span>
+        </button>
+        <button id="editModeBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 transition">
+          Sửa kho
+        </button>
+      </div>
+    </header>
+
+    <!-- Model Hero Header + Product Photo + Search -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
+      <div class="flex items-center gap-4">
+        <!-- Floating Product Photo Showcase -->
+        <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+          <img id="heroModelImg" src="./assets/do.webp" alt="iPhone" class="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)]" />
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 id="heroTitle" class="text-2xl sm:text-4xl font-bold tracking-tight leading-none">iPhone 18 Pro Max</h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+              ✓ ĐỒNG BỘ HARAVAN · TỒN NGOÀI
+            </span>
+          </div>
+          <!-- Spec & Status Pills -->
+          <div id="heroPills" class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- Search + Market Filter -->
+      <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2">
+        <div class="relative w-full sm:w-64 lg:w-72">
+          <svg class="w-4 h-4 opacity-50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Tìm nhanh: 256gb, đỏ, 512..." class="w-full pl-9 pr-8 py-2 rounded-full text-xs glass-pill outline-none focus:border-cyan-400/70 transition placeholder:opacity-50" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs opacity-60 hover:opacity-100">✕</button>
+        </div>
+        <div id="marketTabs" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Edit Mode Banner -->
+    <div id="editModeBanner" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      <span><strong>Chế độ Sửa kho đang bật:</strong> Bấm vào giá để chuyển <strong>Sẵn hàng ↔ Hết hàng (Đỏ)</strong> · Bấm nút nhỏ <strong>Gọi</strong> để bật/tắt nguồn Tồn ngoài.</span>
+      <button id="exitEditBtn" type="button" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-[11px]">Xong</button>
+    </div>
+
+    <!-- Main Liquid Glass Horizontal Matrix (Màu sắc dàn hàng ngang) -->
+    <section id="cardsGrid" class="w-full"></section>
+
+    <!-- Bottom Quick Info / Legend Strip (matching laptop.hoangphat360.vn bottom bar) -->
+    <section id="legendStrip" class="glass-pill rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="font-semibold opacity-90">Quy ước nhanh:</span>
+        <span class="inline-flex items-center gap-1.5"><strong class="tabular">39.990</strong> <span class="opacity-65">= Sẵn tại shop</span></span>
+        <span class="inline-flex items-center gap-1.5"><strong class="text-rose-400 tabular">39.500</strong> <span class="opacity-65">= Hết sẵn</span></span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="px-1.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-200 border border-cyan-400/40 text-[10px] font-bold">● Gọi</span>
+          <span class="opacity-65">= Tồn ngoài có</span>
+        </span>
+      </div>
+      <div class="opacity-65 text-[11px]">Đơn vị: nghìn đồng (39.990 = 39.990.000₫) · Bấm vào giá để copy báo giá Zalo & tính góp</div>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Model Dock (EXACT laptop.hoangphat360.vn vibe!) -->
+  <nav id="bottomDock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]">
+    <div class="dock rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar" id="dockItems"></div>
+  </nav>
+
+  <!-- Quote & Installment Modal -->
+  <div id="quoteModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#0c1324] text-slate-100 border border-white/15 shadow-2xl overflow-hidden anim-up">
+      <div class="px-5 pt-5 pb-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-16 h-16 shrink-0 flex items-center justify-center">
+            <img id="modalImg" src="./assets/do.webp" alt="Product" class="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]" />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="modalSwatch" class="swatch-dot"></span>
+              <h3 id="modalTitle" class="font-bold text-sm sm:text-base truncate"></h3>
+            </div>
+            <p id="modalSub" class="text-xs text-slate-400 mt-0.5 truncate"></p>
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm shrink-0">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-baseline justify-between">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Giá Hoàng Phát 360</div>
+            <div id="modalPrice" class="text-2xl font-extrabold tabular mt-0.5"></div>
+          </div>
+          <div id="modalRetailWrap" class="text-right">
+            <div class="text-[11px] text-slate-400">Giá hãng</div>
+            <div id="modalRetail" class="text-sm text-slate-400 line-through tabular"></div>
+            <div id="modalSave" class="text-[11px] font-semibold text-emerald-400 tabular mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="modalToggleStock" type="button" class="py-2 px-3 rounded-xl border text-xs font-semibold transition"></button>
+          <button id="modalToggleCall" type="button" class="py-2 px-3 rounded-xl border text-xs font-semibold transition"></button>
+        </div>
+
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-300">Tính trả góp nhanh</span>
+            <div class="inline-flex bg-white/10 p-0.5 rounded-lg text-[11px]">
+              <button type="button" data-down="0.3" class="down-btn px-2 py-0.5 rounded-md transition">30%</button>
+              <button type="button" data-down="0.4" class="down-btn px-2 py-0.5 rounded-md transition">40%</button>
+              <button type="button" data-down="0.5" class="down-btn px-2 py-0.5 rounded-md transition">50%</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl bg-black/25 p-2.5">
+              <div class="text-slate-400 text-[11px]">Trả trước</div>
+              <div id="modalDownPay" class="font-bold text-white tabular mt-0.5"></div>
+            </div>
+            <div class="rounded-xl bg-black/25 p-2.5">
+              <div class="text-slate-400 text-[11px]">Còn lại góp</div>
+              <div id="modalRemainPay" class="font-bold text-cyan-300 tabular mt-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="copyZaloBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-sm font-bold transition shadow-lg">
+            Copy báo giá Zalo
+          </button>
+          <a id="openWebLink" href="https://hoangphat360.vn/" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition whitespace-nowrap">
+            Web ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-cyan-400 text-slate-950 text-xs font-bold px-4 py-2 rounded-full shadow-xl"></div>
+
+  <script>
+    // Grounded Hoàng Phát 360 Data (prices in thousands of VND: 39990 = 39.990.000₫)
+    const MODELS = [
+      {
+        id: '18pm',
+        name: 'iPhone 18 Pro Max',
+        shortName: '18 Pro Max',
+        img: './assets/do.webp',
+        specs: ['Màn 6.9" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion', 'BH 1 đổi 1'],
+        url: 'https://hoangphat360.vn/products/iphone-18-pro-max-256gb',
+        colors: [
+          { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%)' },
+          { key: 'do', img: './assets/do.webp', name: 'Đỏ Burgundy', hex: '#9f1239', gradDark: 'linear-gradient(145deg, rgba(159,18,57,0.58) 0%, rgba(45,10,24,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff1f2 100%)' },
+          { key: 'xanh', img: './assets/xanh.webp', name: 'Xanh Glacier', hex: '#0284c7', gradDark: 'linear-gradient(145deg, rgba(2,132,199,0.56) 0%, rgba(12,35,64,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%)' },
+          { key: 'bac', img: './assets/bac.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+        ],
+        markets: [
+          {
+            id: 'vn', label: 'VN (X) · eSIM + VL', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: 41990, cells: { den: [[39900, true, false], [39500, true, false]], do: [[39990, true, false], [39500, false, true]], xanh: [[39990, true, false], [39500, false, false]], bac: [[39990, true, false], [39600, false, true]] } },
+              { cap: '512GB', retail: 48490, cells: { den: [[46800, true, false], [46500, true, false]], do: [[46600, true, false], [46000, false, true]], xanh: [[46600, true, false], [45500, true, false]], bac: [[46600, false, true], [46500, false, true]] } },
+              { cap: '1TB', retail: 61490, cells: { den: [[57990, true, false], [57500, false, true]], do: [[57900, true, false], [56800, false, false]], xanh: [[57900, true, false], [56800, false, true]], bac: [[57900, false, true], [56800, false, false]] } },
+              { cap: '2TB', retail: 80990, cells: { den: [[78000, false, true], null], do: [[79000, true, false], [76500, false, true]], xanh: [[76000, false, true], [75000, false, false]], bac: [[79000, false, true], null] } },
+            ]
+          },
+          {
+            id: 'll', label: 'Mỹ (LL) · eSIM', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { den: [[37500, true, true], null], do: [[38500, true, true], [38200, false, false]], xanh: [[38500, true, true], null], bac: [[38990, true, true], null] } },
+              { cap: '512GB', retail: null, cells: { den: [[45500, true, true], [43900, false, false]], do: [[43500, false, true], null], xanh: [[43990, true, true], null], bac: [[45990, true, true], [42450, false, false]] } },
+              { cap: '1TB', retail: null, cells: { den: [[56500, false, false], null], do: [[56500, false, false], [53990, false, true]], xanh: [[56500, false, false], null], bac: [[60500, false, true], [56500, false, false]] } },
+              { cap: '2TB', retail: null, cells: { den: [[73500, false, false], null], do: [[82000, false, false], null], xanh: [[66000, false, true], null], bac: [[73500, false, false], null] } },
+            ]
+          },
+          {
+            id: 'za', label: 'ZA · 2 SIM VL', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { den: [null, null], do: [null, null], xanh: [[41000, false, true], null], bac: [null, null] } },
+              { cap: '512GB', retail: null, cells: { den: [null, null], do: [null, null], xanh: [[46990, false, true], null], bac: [[46990, false, true], null] } },
+              { cap: '2TB', retail: null, cells: { den: [[71000, false, true], null], do: [null, null], xanh: [null, null], bac: [null, null] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '18p',
+        name: 'iPhone 18 Pro',
+        shortName: '18 Pro',
+        img: './assets/xanh.webp',
+        specs: ['Màn 6.3" OLED 120Hz', 'Chip A20 Pro', 'Camera 48MP Fusion', 'BH 1 đổi 1'],
+        url: 'https://hoangphat360.vn/products/iphone-18-pro-1tb',
+        colors: [
+          { key: 'den', img: './assets/den.webp', name: 'Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%)' },
+          { key: 'do', img: './assets/do.webp', name: 'Đỏ Burgundy', hex: '#9f1239', gradDark: 'linear-gradient(145deg, rgba(159,18,57,0.58) 0%, rgba(45,10,24,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff1f2 100%)' },
+          { key: 'xanh', img: './assets/xanh.webp', name: 'Xanh Glacier', hex: '#0284c7', gradDark: 'linear-gradient(145deg, rgba(2,132,199,0.56) 0%, rgba(12,35,64,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%)' },
+          { key: 'bac', img: './assets/bac.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+        ],
+        markets: [
+          {
+            id: 'vn', label: 'VN (X) · Chính Hãng', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: 38990, cells: { den: [[37450, true, true], [36990, false, false]], do: [[37600, true, true], [36500, false, false]], xanh: [[37600, true, true], null], bac: [[37600, true, true], null] } },
+              { cap: '512GB', retail: 45490, cells: { den: [[44990, false, false], [43990, false, true]], do: [[44300, true, true], [44500, true, true]], xanh: [[44300, true, true], null], bac: [[44300, true, true], [43800, false, true]] } },
+              { cap: '1TB', retail: 58490, cells: { den: [[56500, true, true], null], do: [[56500, true, true], [51000, false, false]], xanh: [[56500, true, true], [54500, false, true]], bac: [[57500, true, true], null] } },
+              { cap: '2TB', retail: 77990, cells: { den: [[73500, true, true], null], do: [[73500, true, true], [73500, false, false]], xanh: [[73500, true, true], [73500, false, false]], bac: [[72990, true, true], null] } },
+            ]
+          },
+          {
+            id: 'll', label: 'Mỹ (LL) · eSIM', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { den: [[33990, false, false], [33000, false, false]], do: [[34990, true, true], [33990, false, false]], xanh: [[37000, false, false], [36000, false, false]], bac: [[36500, false, false], [35500, false, false]] } },
+              { cap: '512GB', retail: null, cells: { den: [[42500, true, true], [40500, false, true]], do: [[41000, true, true], [39990, false, true]], xanh: [[42000, false, false], [41500, false, false]], bac: [[41000, true, true], [41000, false, true]] } },
+              { cap: '1TB', retail: null, cells: { den: [[49500, true, true], null], do: [[49990, false, false], null], xanh: [[49990, false, false], [49500, false, true]], bac: [[50500, false, false], [49500, false, false]] } },
+              { cap: '2TB', retail: null, cells: { den: [[73990, false, false], null], do: [[62000, false, false], null], xanh: [[59990, false, false], null], bac: [[61000, false, true], null] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '17pm',
+        name: 'iPhone 17 Pro Max',
+        shortName: '17 Pro Max',
+        img: './assets/cam.webp',
+        specs: ['Màn 6.9" 3000 nits', 'Chip A19 Pro', 'RAM 12GB', 'Zoom quang 8x'],
+        url: 'https://hoangphat360.vn/products/iphone-17-pro-max-256gb-vn-a',
+        colors: [
+          { key: 'cam', img: './assets/cam.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff7ed 100%)' },
+          { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #eff6ff 100%)' },
+          { key: 'bac', img: './assets/bac.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+        ],
+        markets: [
+          {
+            id: 'vn', label: 'VN (ZP/A) · Chính Hãng', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: 37990, cells: { cam: [[32600, true, false], null], xanhdam: [[32800, false, true], null], bac: [[33600, false, false], null] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: '17p',
+        name: 'iPhone 17 Pro',
+        shortName: '17 Pro',
+        img: './assets/xanhdam.webp',
+        specs: ['Màn 6.3" 120Hz', 'Chip A19 Pro', 'RAM 12GB', 'Khung nhôm tản nhiệt'],
+        url: 'https://hoangphat360.vn/collections/dien-thoai',
+        colors: [
+          { key: 'cam', img: './assets/cam.webp', name: 'Cam', hex: '#ea580c', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff7ed 100%)' },
+          { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Xanh đậm', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #eff6ff 100%)' },
+          { key: 'bac', img: './assets/bac.webp', name: 'Bạc', hex: '#cbd5e1', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+        ],
+        markets: [
+          {
+            id: 'vn', label: 'ZP · eSIM + VL', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: 34990, cells: { cam: [[30800, true, false], [29900, false, true]], xanhdam: [[30600, true, false], [29900, true, false]], bac: [[32500, true, false], [31500, false, true]] } },
+              { cap: '512GB', retail: 41990, cells: { cam: [[36800, true, false], null], xanhdam: [[38300, false, true], [37999, false, false]], bac: [[36500, true, false], null] } },
+              { cap: '1TB', retail: 47990, cells: { cam: [[44990, false, true], [39990, false, false]], xanhdam: [[44300, false, true], null], bac: [null, null] } },
+            ]
+          },
+          {
+            id: 'll', label: 'Mỹ · 2 eSIM', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { cam: [[29900, true, false], [28800, false, true]], xanhdam: [[29900, true, false], [28800, false, true]], bac: [[32500, true, false], [31500, false, false]] } },
+              { cap: '512GB', retail: null, cells: { cam: [[34200, true, false], [33500, false, true]], xanhdam: [[34500, false, true], [33990, false, false]], bac: [[36700, true, false], [35500, false, true]] } },
+              { cap: '1TB', retail: null, cells: { cam: [[37990, false, true], [37500, false, false]], xanhdam: [[39990, false, true], [39000, false, false]], bac: [[39000, false, false], null] } },
+            ]
+          },
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL', 'VN'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { cam: [[25500, true, false], [26500, true, false]], xanhdam: [[25500, true, false], [26500, false, true]], bac: [[26500, true, false], [27500, true, false]] } },
+              { cap: '512GB', retail: null, cells: { cam: [[29000, false, true], [31000, true, false]], xanhdam: [[29000, false, true], [31000, false, false]], bac: [[30000, true, false], [32000, false, true]] } },
+              { cap: '1TB', retail: null, cells: { cam: [[33000, false, false], [33900, false, true]], xanhdam: [[33000, false, false], [33900, false, false]], bac: [[34500, false, true], null] } },
+            ]
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      modelId: '18pm',
+      marketId: 'vn',
+      theme: 'cyan', // 'cyan' | 'purple' | 'amber' | 'light'
+      sellableOnly: false,
+      editMode: false,
+      showcase: false,
+      search: '',
+      activeSku: null,
+      downRatio: 0.3,
+    };
+
+    const fmtShort = (n) => Number(n).toLocaleString('vi-VN');
+    const fmtFull = (n) => (Number(n) * 1000).toLocaleString('vi-VN') + ' ₫';
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${hh}:${mm}`;
+      const days = ['CHỦ NHẬT', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU', 'THỨ BẢY'];
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mo = String(now.getMonth() + 1).padStart(2, '0');
+      document.getElementById('liveDate').textContent = `${days[now.getDay()]} · ${dd} THÁNG ${mo}`;
+    }
+
+    function getCurrentModel() {
+      return MODELS.find(m => m.id === state.modelId) || MODELS[0];
+    }
+
+    function getCurrentMarket(model) {
+      return model.markets.find(mk => mk.id === state.marketId) || model.markets[0];
+    }
+
+    function applyTheme() {
+      document.body.classList.remove('theme-purple', 'theme-amber', 'theme-light');
+      if (state.theme !== 'cyan') document.body.classList.add('theme-' + state.theme);
+      document.querySelectorAll('.theme-dot').forEach(dot => {
+        const active = dot.dataset.theme === state.theme;
+        dot.classList.toggle('ring-2', active);
+        dot.classList.toggle('ring-white/90', active && state.theme !== 'light');
+        dot.classList.toggle('ring-slate-900', active && state.theme === 'light');
+        dot.classList.toggle('opacity-100', active);
+      });
+    }
+
+    function render() {
+      applyTheme();
+      const model = getCurrentModel();
+      const market = getCurrentMarket(model);
+      state.marketId = market.id;
+      const isLight = state.theme === 'light';
+
+      // Top buttons state
+      const sellBtn = document.getElementById('sellableOnlyBtn');
+      const sellDot = document.getElementById('sellableDot');
+      if (state.sellableOnly) {
+        sellBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-400/70 bg-emerald-500/20 text-emerald-300 transition flex items-center gap-1.5';
+        if (isLight) sellBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-500/50 bg-emerald-50 text-emerald-800 transition flex items-center gap-1.5';
+        sellDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else {
+        sellBtn.className = 'glass-pill hover:bg-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5';
+        sellDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      }
+
+      const editBtn = document.getElementById('editModeBtn');
+      document.getElementById('editModeBanner').classList.toggle('hidden', !state.editMode);
+      editBtn.className = state.editMode
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-400 bg-amber-400 text-slate-950 transition'
+        : (isLight
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold border border-sky-500/40 bg-sky-50 text-sky-700 hover:bg-sky-100 transition'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 transition');
+
+      document.getElementById('showcaseBtn').textContent = state.showcase ? 'Thoát trình chiếu' : 'Trình chiếu';
+      document.getElementById('legendStrip').classList.toggle('hidden', state.showcase);
+
+      // Hero section
+      document.getElementById('heroModelImg').src = model.img;
+      document.getElementById('heroTitle').textContent = model.name;
+      document.getElementById('heroPills').innerHTML = model.specs.map(sp =>
+        `<span class="glass-pill px-2.5 py-1 rounded-full opacity-85 font-medium">${sp}</span>`
+      ).join('');
+
+      // Market Tabs
+      const mTabs = document.getElementById('marketTabs');
+      mTabs.innerHTML = model.markets.map(mk => {
+        const active = mk.id === market.id;
+        return `
+          <button type="button" data-mkt="${mk.id}" class="mkt-tab px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+            active
+              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)]')
+              : 'glass-pill opacity-80 hover:opacity-100'
+          }">${mk.label}</button>
+        `;
+      }).join('');
+      mTabs.querySelectorAll('.mkt-tab').forEach(btn => {
+        btn.addEventListener('click', () => { state.marketId = btn.dataset.mkt; render(); });
+      });
+
+      // Render Separated Liquid Glass Horizontal Color Blocks (có khoảng cách + thumbnail từng màu)
+      const q = state.search.trim().toLowerCase();
+      const grid = document.getElementById('cardsGrid');
+      grid.className = 'w-full space-y-3';
+
+      let totalIn = 0, totalCall = 0, totalOut = 0;
+      const colorStats = {};
+      for (const col of model.colors) {
+        colorStats[col.key] = { inC: 0, callC: 0, outC: 0 };
+      }
+
+      const filteredRows = market.rows.filter(row => {
+        if (q && !row.cap.toLowerCase().includes(q) && !model.colors.some(c => c.name.toLowerCase().includes(q))) {
+          return false;
+        }
+        if (state.sellableOnly) {
+          const hasSellable = model.colors.some(c => (row.cells[c.key] || []).some(e => e && (e[1] || e[2])));
+          if (!hasSellable) return false;
+        }
+        return true;
+      });
+
+      // Pre-count stats across visible rows
+      for (const row of filteredRows) {
+        for (const col of model.colors) {
+          const pair = row.cells[col.key] || [null, null];
+          for (const entry of pair) {
+            if (!entry) continue;
+            if (entry[1]) { totalIn++; colorStats[col.key].inC++; }
+            else if (entry[2]) { totalCall++; colorStats[col.key].callC++; }
+            else { totalOut++; colorStats[col.key].outC++; }
+          }
+        }
+      }
+
+      const neutralCardBg = isLight
+        ? 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.92) 100%)'
+        : 'linear-gradient(145deg, rgba(16,24,44,0.82) 0%, rgba(9,14,26,0.92) 100%)';
+
+      const capColumnHtml = `
+        <div class="glass-card w-[84px] shrink-0 flex flex-col sticky left-0 z-20" style="background:${neutralCardBg}">
+          <div class="h-[182px] px-2.5 flex flex-col items-center justify-end pb-4 text-center border-b ${isLight ? 'border-slate-200/80' : 'border-white/10'}">
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-65">Dung lượng</span>
+            <span class="text-[10px] font-semibold opacity-45 mt-1 truncate max-w-full">${market.label.split('·')[0].trim()}</span>
+          </div>
+          <div class="h-[28px] border-b ${isLight ? 'border-slate-200/60 bg-slate-50/70' : 'border-white/10 bg-white/[0.03]'} flex items-center justify-center text-[10px] font-semibold uppercase tracking-wider opacity-50">
+            Bản
+          </div>
+          <div class="p-2 space-y-2 flex-1">
+            ${filteredRows.map(row => `
+              <div class="h-[52px] flex items-center justify-center font-bold text-xs sm:text-[13px] tabular">
+                ${row.cap}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const colorColumnsHtml = model.colors.map(col => {
+        const cs = colorStats[col.key];
+        const cardBg = isLight ? col.gradLight : col.gradDark;
+        const isHit = q && col.name.toLowerCase().includes(q);
+        const rowsHtml = filteredRows.map(row => {
+          const pair = row.cells[col.key] || [null, null];
+          const tiles = [0, 1].map(eIdx => {
+            const entry = pair[eIdx];
+            if (!entry) {
+              return `<div class="h-[52px] rounded-xl border border-dashed ${isLight ? 'border-slate-200/70' : 'border-white/10'} opacity-30"></div>`;
+            }
+            const [price, inStock, canCall] = entry;
+            if (state.sellableOnly && !inStock && !canCall) {
+              return `<div class="h-[52px] rounded-xl border border-dashed ${isLight ? 'border-slate-200/70' : 'border-white/10'} opacity-20"></div>`;
+            }
+
+            const tileCls = inStock
+              ? (isLight ? 'bg-white hover:bg-slate-50 border-slate-200/90 text-slate-900 shadow-sm' : 'bg-white/12 hover:bg-white/20 border-white/20 text-white')
+              : (isLight ? 'bg-rose-50 hover:bg-rose-100/80 border-rose-200 text-red-600' : 'bg-rose-500/20 hover:bg-rose-500/30 border-rose-400/35 text-rose-300');
+
+            const callTag = canCall
+              ? `<span data-action="call" class="call-pill inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md ${isLight ? 'bg-sky-100 text-sky-700' : 'bg-cyan-400/22 text-cyan-200'} text-[9.5px] font-bold leading-tight mt-0.5">
+                   <span class="w-1.5 h-1.5 rounded-full ${isLight ? 'bg-sky-500' : 'bg-cyan-300'}"></span>Gọi
+                 </span>`
+              : (state.editMode
+                  ? `<span data-action="call" class="call-pill inline-flex px-1.5 py-[1px] rounded-md bg-white/10 opacity-65 text-[9.5px] font-medium mt-0.5">+ Gọi</span>`
+                  : '');
+
+            return `
+              <button type="button"
+                data-cap="${row.cap}" data-col="${col.key}" data-e="${eIdx}"
+                class="sku-btn sku-tile h-[52px] w-full rounded-xl border px-1.5 flex flex-col items-center justify-center cursor-pointer ${tileCls}">
+                <span class="text-[14.5px] font-extrabold tabular tracking-tight leading-none">${fmtShort(price)}</span>
+                ${callTag}
+              </button>
+            `;
+          }).join('');
+
+          return `<div class="grid grid-cols-2 gap-1.5">${tiles}</div>`;
+        }).join('');
+
+        return `
+          <article class="glass-card flex-1 min-w-[205px] flex flex-col ${isHit ? 'ring-2 ring-cyan-400' : ''}" style="background:${cardBg}">
+            <!-- Showroom Color Header with Large Product Image -->
+            <div class="h-[182px] px-3 pt-3 pb-2.5 flex flex-col items-center justify-between text-center border-b ${isLight ? 'border-slate-200/70' : 'border-white/12'}">
+              <div class="h-[116px] w-full flex items-center justify-center transition-transform duration-200 hover:scale-105">
+                <img src="${col.img}" alt="${model.name} ${col.name}" class="h-full w-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.48)]" />
+              </div>
+              <div class="w-full">
+                <div class="flex items-center justify-center gap-1.5">
+                  <span class="swatch-dot" style="background:${col.hex}"></span>
+                  <h2 class="text-sm font-extrabold tracking-tight truncate">${col.name}</h2>
+                </div>
+                <div class="text-[10.5px] opacity-75 tabular mt-0.5 font-medium">${cs.inC} sẵn · ${cs.callC} gọi</div>
+              </div>
+            </div>
+            <!-- Edition Sub-header -->
+            <div class="h-[28px] px-2 grid grid-cols-2 gap-1.5 items-center text-[10px] font-semibold uppercase tracking-wider opacity-65 border-b ${isLight ? 'border-slate-200/60 bg-slate-50/50' : 'border-white/10 bg-black/15'}">
+              <div class="text-center">${market.editions[0]}</div>
+              <div class="text-center">${market.editions[1]}</div>
+            </div>
+            <!-- Price Tiles -->
+            <div class="p-2 space-y-2 flex-1">
+              ${rowsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const hasAnyRetail = filteredRows.some(r => r.retail);
+      const retailColumnHtml = hasAnyRetail ? `
+        <div class="glass-card w-[92px] shrink-0 flex flex-col" style="background:${neutralCardBg}">
+          <div class="h-[182px] px-2 flex flex-col items-center justify-end pb-4 text-center border-b ${isLight ? 'border-slate-200/80' : 'border-white/10'}">
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-65">Giá hãng</span>
+            <span class="text-[10px] opacity-45 mt-1">Apple VN</span>
+          </div>
+          <div class="h-[28px] border-b ${isLight ? 'border-slate-200/60 bg-slate-50/70' : 'border-white/10 bg-white/[0.03]'} flex items-center justify-center text-[10px] font-semibold uppercase tracking-wider opacity-50">
+            Niêm yết
+          </div>
+          <div class="p-2 space-y-2 flex-1">
+            ${filteredRows.map(row => `
+              <div class="h-[52px] flex items-center justify-center text-xs font-semibold opacity-65 tabular">
+                ${row.retail ? fmtShort(row.retail) : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const totalSkus = totalIn + totalCall + totalOut;
+      const pctReady = totalSkus ? Math.round(((totalIn + totalCall) / totalSkus) * 100) : 0;
+
+      grid.innerHTML = filteredRows.length ? `
+        <div class="overflow-x-auto pb-1">
+          <div class="flex items-stretch gap-3 min-w-max lg:min-w-0">
+            ${capColumnHtml}
+            ${colorColumnsHtml}
+            ${retailColumnHtml}
+          </div>
+        </div>
+        <!-- Bottom Availability Progress Bar -->
+        <div class="glass-pill rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-1 min-w-[200px] max-w-md">
+            <div class="h-1.5 flex-1 rounded-full ${isLight ? 'bg-slate-200' : 'bg-white/15'} overflow-hidden">
+              <div class="h-full rounded-full ${isLight ? 'bg-sky-500' : 'bg-cyan-400'} transition-all duration-300" style="width:${pctReady}%"></div>
+            </div>
+            <span class="text-[11px] font-semibold opacity-80 tabular whitespace-nowrap">Sẵn sàng bán ${pctReady}%</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs tabular">
+            <span class="font-semibold">● ${totalIn} sẵn</span>
+            <span class="${isLight ? 'text-sky-600' : 'text-cyan-300'} font-semibold">● ${totalCall} gọi</span>
+            <span class="${isLight ? 'text-red-500' : 'text-rose-400'} font-medium">● ${totalOut} hết</span>
+          </div>
+        </div>
+      ` : `
+        <div class="glass-card p-10 text-center" style="background:${neutralCardBg}">
+          <div class="text-sm font-semibold">Không có phiên bản phù hợp bộ lọc hiện tại</div>
+          <p class="text-xs opacity-60 mt-1">Thử xoá bộ lọc hoặc đổi từ khoá tìm kiếm.</p>
+        </div>
+      `;
+
+      // Attach tile click listeners
+      grid.querySelectorAll('.sku-btn').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          const callHit = ev.target.closest('.call-pill');
+          const cap = btn.dataset.cap;
+          const colKey = btn.dataset.col;
+          const eIdx = Number(btn.dataset.e);
+          const row = market.rows.find(r => r.cap === cap);
+          const col = model.colors.find(c => c.key === colKey);
+          const entry = row.cells[colKey][eIdx];
+
+          if (state.editMode) {
+            if (callHit) {
+              entry[2] = !entry[2];
+              showToast(entry[2] ? `Đã bật Gọi hàng · ${cap} ${col.name}` : `Đã tắt Gọi hàng · ${cap} ${col.name}`);
+            } else {
+              entry[1] = !entry[1];
+              showToast(entry[1] ? `Sẵn hàng · ${cap} ${col.name}` : `Hết sẵn (Đỏ) · ${cap} ${col.name}`);
+            }
+            render();
+            return;
+          }
+
+          state.activeSku = { model, market, row, col, eIdx, entry };
+          openQuoteModal();
+        });
+      });
+
+      // Render Floating Bottom Dock with Product Thumbnails
+      const dock = document.getElementById('dockItems');
+      dock.innerHTML = MODELS.map(m => {
+        const active = m.id === model.id;
+        return `
+          <button type="button" data-model="${m.id}" class="dock-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
+            active
+              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/50 shadow-[0_0_18px_rgba(34,211,238,0.28)]')
+              : 'opacity-75 hover:opacity-100'
+          }">
+            <img src="${m.img}" alt="${m.shortName}" class="w-6 h-6 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" />
+            <span>${m.shortName}</span>
+          </button>
+        `;
+      }).join('');
+      dock.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.modelId = btn.dataset.model;
+          const nextModel = getCurrentModel();
+          if (!nextModel.markets.some(x => x.id === state.marketId)) {
+            state.marketId = nextModel.markets[0].id;
+          }
+          render();
+        });
+      });
+    }
+
+    function openQuoteModal() {
+      const ctx = state.activeSku;
+      if (!ctx) return;
+      const [price, inStock, canCall] = ctx.entry;
+      const edition = ctx.market.editions[ctx.eIdx];
+
+      document.getElementById('modalImg').src = ctx.col.img || ctx.model.img;
+      document.getElementById('modalSwatch').style.background = ctx.col.hex;
+      document.getElementById('modalTitle').textContent = `${ctx.model.name} ${ctx.row.cap} · ${ctx.col.name}`;
+      document.getElementById('modalSub').textContent = `${ctx.market.label} · ${edition}`;
+
+      const priceEl = document.getElementById('modalPrice');
+      priceEl.textContent = fmtFull(price);
+      priceEl.className = `text-2xl font-extrabold tabular mt-0.5 ${inStock ? 'text-white' : 'text-rose-400'}`;
+
+      const rWrap = document.getElementById('modalRetailWrap');
+      if (ctx.row.retail && ctx.row.retail > price) {
+        rWrap.classList.remove('hidden');
+        document.getElementById('modalRetail').textContent = fmtFull(ctx.row.retail);
+        document.getElementById('modalSave').textContent = `Tiết kiệm ${fmtFull(ctx.row.retail - price)}`;
+      } else {
+        rWrap.classList.add('hidden');
+      }
+
+      const stBtn = document.getElementById('modalToggleStock');
+      stBtn.className = inStock
+        ? 'py-2 px-3 rounded-xl border border-emerald-400/50 bg-emerald-500/20 text-emerald-200 text-xs font-semibold transition'
+        : 'py-2 px-3 rounded-xl border border-rose-400/50 bg-rose-500/20 text-rose-200 text-xs font-semibold transition';
+      stBtn.textContent = inStock ? '● Sẵn hàng tại shop' : '● Hết sẵn (Chữ đỏ)';
+
+      const clBtn = document.getElementById('modalToggleCall');
+      clBtn.className = canCall
+        ? 'py-2 px-3 rounded-xl border border-cyan-400/50 bg-cyan-500/20 text-cyan-200 text-xs font-semibold transition'
+        : 'py-2 px-3 rounded-xl border border-white/15 bg-white/5 text-slate-300 text-xs font-semibold transition';
+      clBtn.textContent = canCall ? '☑ Tồn ngoài: Gọi được' : '☐ Tồn ngoài: Chưa có';
+
+      updateDownCalc(price);
+      document.getElementById('openWebLink').href = ctx.model.url;
+      document.getElementById('quoteModal').classList.remove('hidden');
+    }
+
+    function updateDownCalc(priceK) {
+      const full = priceK * 1000;
+      const down = Math.round((full * state.downRatio) / 10000) * 10000;
+      const remain = full - down;
+      document.getElementById('modalDownPay').textContent = down.toLocaleString('vi-VN') + ' ₫';
+      document.getElementById('modalRemainPay').textContent = remain.toLocaleString('vi-VN') + ' ₫';
+      document.querySelectorAll('.down-btn').forEach(b => {
+        const active = Number(b.dataset.down) === state.downRatio;
+        b.className = active
+          ? 'down-btn px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 font-bold transition'
+          : 'down-btn px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition';
+      });
+    }
+
+    function copyZalo() {
+      const ctx = state.activeSku;
+      if (!ctx) return;
+      const [price, inStock, canCall] = ctx.entry;
+      const edition = ctx.market.editions[ctx.eIdx];
+      const status = inStock ? 'Sẵn máy tại shop' : (canCall ? 'Có thể gọi hàng giao nhanh' : 'Đang tạm hết');
+      const down = Math.round((price * 1000 * state.downRatio) / 10000) * 10000;
+      const text = [
+        `📱 ${ctx.model.name} ${ctx.row.cap} - Màu ${ctx.col.name}`,
+        `• Phiên bản: ${ctx.market.label} (${edition})`,
+        `• Giá ưu đãi: ${fmtFull(price)} (${status})`,
+        `• Trả góp: trả trước chỉ từ ${down.toLocaleString('vi-VN')} ₫ (${Math.round(state.downRatio * 100)}%)`,
+        `• Thu cũ lên đời trợ giá cao · Bảo hành 1 đổi 1`,
+        `📍 Hoàng Phát 360: 358-360 Trần Hưng Đạo Q.5 | 114 Tôn Thất Tùng Q.1 | 485A Nguyễn Thị Thập Q.7`,
+        `☎️ Hotline: 1900.2018`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã copy báo giá Zalo!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Đã copy báo giá Zalo!'); }
+      catch (e) { showToast('Không thể copy tự động'); }
+      document.body.removeChild(ta);
+    }
+
+    // Bindings
+    document.querySelectorAll('.theme-dot').forEach(dot => {
+      dot.addEventListener('click', () => { state.theme = dot.dataset.theme; render(); });
+    });
+    document.getElementById('sellableOnlyBtn').addEventListener('click', () => { state.sellableOnly = !state.sellableOnly; render(); });
+    document.getElementById('editModeBtn').addEventListener('click', () => { state.editMode = !state.editMode; render(); });
+    document.getElementById('exitEditBtn').addEventListener('click', () => { state.editMode = false; render(); });
+    document.getElementById('showcaseBtn').addEventListener('click', () => {
+      state.showcase = !state.showcase;
+      if (state.showcase) state.editMode = false;
+      render();
+    });
+
+    const searchEl = document.getElementById('searchInput');
+    const clearEl = document.getElementById('clearSearchBtn');
+    searchEl.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      clearEl.classList.toggle('hidden', !state.search);
+      render();
+    });
+    clearEl.addEventListener('click', () => {
+      state.search = '';
+      searchEl.value = '';
+      clearEl.classList.add('hidden');
+      render();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('quoteModal').classList.add('hidden'));
+    document.getElementById('quoteModal').addEventListener('click', (e) => { if (e.target.id === 'quoteModal') document.getElementById('quoteModal').classList.add('hidden'); });
+    document.getElementById('modalToggleStock').addEventListener('click', () => { if (!state.activeSku) return; state.activeSku.entry[1] = !state.activeSku.entry[1]; render(); openQuoteModal(); });
+    document.getElementById('modalToggleCall').addEventListener('click', () => { if (!state.activeSku) return; state.activeSku.entry[2] = !state.activeSku.entry[2]; render(); openQuoteModal(); });
+    document.querySelectorAll('.down-btn').forEach(btn => {
+      btn.addEventListener('click', () => { state.downRatio = Number(btn.dataset.down); if (state.activeSku) updateDownCalc(state.activeSku.entry[0]); });
+    });
+    document.getElementById('copyZaloBtn').addEventListener('click', copyZalo);
+
+
+    // =========================================================================
+    // KẾT NỐI LIVE GOOGLE SHEET "BẢNG GIÁ 360" (DÁN LINK WEB APP APPS SCRIPT VÀO ĐÂY)
+    // =========================================================================
+    const LIVE_CONFIG = {
+      // Sau khi Triển khai apps-script/GiaHP360_API.gs thành Web App, dán URL vào đây:
+      API_URL: '',
+      AUTO_REFRESH_MS: 5 * 60 * 1000, // Tự làm mới mỗi 5 phút
+    };
+
+    const DEFAULT_COLOR_STYLES = {
+      'đen': { hex: '#1e293b', img: './assets/den.webp', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%)' },
+      'đỏ': { hex: '#9f1239', img: './assets/do.webp', gradDark: 'linear-gradient(145deg, rgba(159,18,57,0.58) 0%, rgba(45,10,24,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff1f2 100%)' },
+      'xanh glacier': { hex: '#0284c7', img: './assets/xanh.webp', gradDark: 'linear-gradient(145deg, rgba(2,132,199,0.56) 0%, rgba(12,35,64,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%)' },
+      'xanh đậm': { hex: '#1d4ed8', img: './assets/xanhdam.webp', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #eff6ff 100%)' },
+      'xanh': { hex: '#0284c7', img: './assets/xanh.webp', gradDark: 'linear-gradient(145deg, rgba(2,132,199,0.56) 0%, rgba(12,35,64,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%)' },
+      'bạc': { hex: '#cbd5e1', img: './assets/bac.webp', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+      'trắng': { hex: '#e2e8f0', img: './assets/bac.webp', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)' },
+      'cam': { hex: '#ea580c', img: './assets/cam.webp', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(145deg, #ffffff 0%, #fff7ed 100%)' },
+    };
+
+    function resolveColorStyle(name) {
+      const lower = String(name || '').toLowerCase();
+      for (const [k, style] of Object.entries(DEFAULT_COLOR_STYLES)) {
+        if (lower.includes(k)) return style;
+      }
+      return DEFAULT_COLOR_STYLES['đen'];
+    }
+
+    async function fetchLiveSheetData(silent) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const apiUrl = urlParams.get('api') || LIVE_CONFIG.API_URL;
+      if (!apiUrl) {
+        if (!silent) showToast('Đang hiển thị dữ liệu mẫu · Dán API_URL để tải live từ Sheet');
+        return;
+      }
+      try {
+        if (!silent) showToast('Đang tải giá & tồn kho từ BẢNG GIÁ 360...');
+        const res = await fetch(apiUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const payload = await res.json();
+        if (Array.isArray(payload.models) && payload.models.length > 0) {
+          MODELS.length = 0;
+          payload.models.forEach(m => {
+            const colors = (m.colors || []).map(c => {
+              const st = resolveColorStyle(c.name);
+              return { ...st, ...c };
+            });
+            MODELS.push({
+              ...m,
+              img: m.img || (colors[1]?.img || colors[0]?.img || './assets/do.webp'),
+              colors,
+            });
+          });
+          if (!MODELS.some(m => m.id === state.modelId)) state.modelId = MODELS[0].id;
+          render();
+          if (!silent) showToast('Đã cập nhật live lúc ' + (payload.updatedAt || 'vừa xong'));
+        }
+      } catch (err) {
+        if (!silent) showToast('Không kết nối được Sheet API: ' + err.message);
+      }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', () => fetchLiveSheetData(false));
+    if (LIVE_CONFIG.API_URL || new URLSearchParams(window.location.search).get('api')) {
+      fetchLiveSheetData(true);
+      setInterval(() => fetchLiveSheetData(true), LIVE_CONFIG.AUTO_REFRESH_MS);
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+    render();
+  </script>
+</body>
+</html>
