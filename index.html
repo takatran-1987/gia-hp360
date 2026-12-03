@@ -417,7 +417,26 @@
           {
             id: 'vn', label: 'VN (ZP/A) · Chính Hãng', editions: ['New', 'Active'],
             rows: [
-              { cap: '256GB', retail: 37990, cells: { cam: [[32600, true, false], null], xanhdam: [[32800, false, true], null], bac: [[33600, false, false], null] } },
+              { cap: '256GB', retail: 37990, cells: { cam: [[32600, true, false], [31800, true, false]], xanhdam: [[32800, false, true], [31900, false, true]], bac: [[33600, false, false], [32600, false, true]] } },
+              { cap: '512GB', retail: 44490, cells: { cam: [[38900, true, false], [37900, false, true]], xanhdam: [[39200, true, false], [38200, false, true]], bac: [[39900, false, true], [38900, false, false]] } },
+              { cap: '1TB', retail: 50990, cells: { cam: [[45900, false, true], [44500, false, true]], xanhdam: [[46200, false, true], null], bac: [[46900, false, false], null] } },
+            ]
+          },
+          {
+            id: 'll', label: 'Mỹ (LL) · 2 eSIM', editions: ['New', 'Active'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { cam: [[31200, true, false], [30400, false, true]], xanhdam: [[31500, true, false], [30600, false, true]], bac: [[32200, false, true], [31200, false, false]] } },
+              { cap: '512GB', retail: null, cells: { cam: [[36800, true, false], [35900, false, true]], xanhdam: [[37000, false, true], [36200, false, true]], bac: [[37800, false, true], null] } },
+              { cap: '1TB', retail: null, cells: { cam: [[42500, false, true], null], xanhdam: [[42900, false, true], null], bac: [[43500, false, false], null] } },
+            ]
+          },
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { cam: [[27500, true, false], [28500, true, false]], xanhdam: [[27500, true, false], [28500, false, true]], bac: [[28200, true, false], [29200, true, false]] } },
+              { cap: '512GB', retail: null, cells: { cam: [[31500, false, true], [32800, true, false]], xanhdam: [[31500, false, true], [32800, false, true]], bac: [[32200, true, false], [33500, false, true]] } },
+              { cap: '1TB', retail: null, cells: { cam: [[35500, false, true], [36900, false, true]], xanhdam: [[35500, false, false], [36900, false, true]], bac: [[36500, false, true], null] } },
+              { cap: '2TB', retail: null, cells: { cam: [[41500, false, true], null], xanhdam: [[41500, false, true], null], bac: [[42500, false, false], null] } },
             ]
           }
         ]
@@ -460,7 +479,7 @@
             ]
           }
         ]
-      ,
+      },
       {
         id: '16pm',
         name: 'iPhone 16 Pro Max',
@@ -565,6 +584,29 @@
         ]
       },
       {
+        id: '15pm',
+        name: 'iPhone 15 Pro Max',
+        shortName: '15 Pro Max',
+        img: './assets/den.webp',
+        specs: ['Màn 6.7" 120Hz', 'Chip A17 Pro', 'Khung Titan', 'Đẹp 99%'],
+        url: 'https://hoangphat360.vn/collections/iphone-cu-2',
+        colors: [
+          { key: 'den', img: './assets/den.webp', name: 'Titan Đen', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'xanhdam', img: './assets/xanhdam.webp', name: 'Titan Xanh', hex: '#1d4ed8', gradDark: 'linear-gradient(145deg, rgba(29,78,216,0.56) 0%, rgba(15,23,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cddffc 0%, #eef4ff 42%, #ffffff 100%)' },
+          { key: 'trang', img: './assets/bac.webp', name: 'Titan Trắng', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'likenew', label: 'Like New 99%', editions: ['LL/A', 'VN/A'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { den: [[18900, true, false], [19800, true, false]], xanhdam: [[18700, true, false], [19500, true, false]], trang: [[19200, false, true], [20200, true, false]] } },
+              { cap: '512GB', retail: null, cells: { den: [[21200, true, false], [22000, true, false]], xanhdam: [[21000, false, true], [21800, false, true]], trang: [[21500, false, true], [22200, false, true]] } },
+              { cap: '1TB', retail: null, cells: { den: [[23500, false, true], [24500, false, true]], xanhdam: [[23200, false, true], null], trang: [[23800, false, false], null] } },
+            ]
+          }
+        ]
+      },
+      {
         id: '14pm',
         name: 'iPhone 14 Pro Max',
         shortName: '14 Pro Max',
@@ -635,6 +677,65 @@
         ]
       }
     ];
+
+
+    // =========================================================================
+    // KHUYẾN MÃI THEO TỪNG DÒNG MÁY & TOÀN BỘ (TỰ ĐỘNG ẨN KHI QUÁ HẠN)
+    // =========================================================================
+    const PROMOS = [
+      {
+        id: 'km-300k-14-15pm',
+        icon: '🔥',
+        title: 'Giảm ngay 300K',
+        detail: 'Áp dụng iPhone 14 Pro Max & 15 Pro Max · Hết 25/12',
+        applyTo: ['14pm', '15pm'],
+        expires: '2026-12-25',
+        accent: 'rose',
+      },
+      {
+        id: 'km-500k-14-15pm',
+        icon: '⚡',
+        title: 'Giảm ngay 500K',
+        detail: 'Áp dụng iPhone 14 Pro Max & 15 Pro Max · Hết 25/12',
+        applyTo: ['14pm', '15pm'],
+        expires: '2026-12-25',
+        accent: 'amber',
+      },
+      {
+        id: 'km-tui-vai-all',
+        icon: '👜',
+        title: 'Tặng túi vải HP360',
+        detail: 'Khi mua kèm gói bảo hành · Áp dụng toàn bộ đến hết 25/12',
+        applyTo: 'all',
+        expires: '2026-12-25',
+        accent: 'cyan',
+      },
+      {
+        id: 'km-bh-1doi1',
+        icon: '🛡️',
+        title: 'Bảo hành 1 đổi 1',
+        detail: 'Hỗ trợ đổi siêu tốc · Thu cũ trợ giá đến 2.000.000₫',
+        applyTo: 'all',
+        expires: null,
+        accent: 'emerald',
+      },
+    ];
+
+    function getActivePromosForModel(modelId) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return PROMOS.filter(p => {
+        if (p.expires) {
+          const exp = new Date(p.expires + 'T23:59:59');
+          if (today > exp) return false;
+        }
+        return p.applyTo === 'all' || (Array.isArray(p.applyTo) && p.applyTo.includes(modelId));
+      });
+    }
+
+    function hasSpecialPromo(modelId) {
+      return getActivePromosForModel(modelId).some(p => p.applyTo !== 'all');
+    }
 
     const state = {
       modelId: '18pm',
@@ -898,6 +999,7 @@
         </div>
       ` : '';
 
+      const activePromos = getActivePromosForModel(model.id);
       const totalSkus = totalIn + totalCall + totalOut;
       const pctReady = totalSkus ? Math.round(((totalIn + totalCall) / totalSkus) * 100) : 0;
 
@@ -909,36 +1011,33 @@
             ${retailColumnHtml}
           </div>
         </div>
-        <!-- Hoàng Phát 360 Promotional Highlights Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-0.5">
-          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-emerald-100 text-emerald-700' : 'bg-emerald-500/20 text-emerald-300'}">🛡️</span>
-            <div class="leading-tight min-w-0">
-              <div class="text-xs font-bold truncate">Bảo hành 1 đổi 1</div>
-              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Hỗ trợ đổi siêu tốc · Mở rộng 2 năm</div>
-            </div>
-          </div>
-          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-sky-100 text-sky-700' : 'bg-cyan-500/20 text-cyan-300'}">🔄</span>
-            <div class="leading-tight min-w-0">
-              <div class="text-xs font-bold truncate">Thu cũ lên đời</div>
-              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Trợ giá thêm đến 2.000.000₫</div>
-            </div>
-          </div>
-          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-amber-100 text-amber-700' : 'bg-amber-500/20 text-amber-300'}">💳</span>
-            <div class="leading-tight min-w-0">
-              <div class="text-xs font-bold truncate">Trả góp bao nợ xấu</div>
-              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Trả trước từ 30% · Duyệt nhanh</div>
-            </div>
-          </div>
-          <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${isLight ? 'bg-rose-100 text-rose-700' : 'bg-rose-500/20 text-rose-300'}">🎁</span>
-            <div class="leading-tight min-w-0">
-              <div class="text-xs font-bold truncate">Combo quà tặng</div>
-              <div class="text-[10.5px] opacity-65 truncate mt-0.5">Sạc nhanh · Ốp lưng · Cường lực</div>
-            </div>
-          </div>
+        <!-- Dynamic Per-Model & Storewide Promos Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 ${activePromos.length >= 4 ? 'lg:grid-cols-4' : (activePromos.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')} gap-2.5 pt-0.5">
+          ${activePromos.map(p => {
+            const isSpecial = p.applyTo !== 'all';
+            const badgeStyle = p.accent === 'rose'
+              ? (isLight ? 'bg-rose-100 text-rose-700' : 'bg-rose-500/25 text-rose-300')
+              : p.accent === 'amber'
+                ? (isLight ? 'bg-amber-100 text-amber-700' : 'bg-amber-500/25 text-amber-300')
+                : p.accent === 'cyan'
+                  ? (isLight ? 'bg-sky-100 text-sky-700' : 'bg-cyan-500/25 text-cyan-300')
+                  : (isLight ? 'bg-emerald-100 text-emerald-700' : 'bg-emerald-500/25 text-emerald-300');
+            const cardHighlight = isSpecial
+              ? (isLight ? 'border-rose-300/80 bg-rose-50/70' : 'border-amber-400/40 bg-amber-500/10')
+              : '';
+            const scopeTag = isSpecial
+              ? `<span class="ml-1.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase ${isLight ? 'bg-rose-600 text-white' : 'bg-amber-400 text-slate-950'}">Riêng dòng này</span>`
+              : '';
+            return `
+              <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 ${cardHighlight}">
+                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${badgeStyle}">${p.icon}</span>
+                <div class="leading-tight min-w-0 flex-1">
+                  <div class="text-xs font-bold flex items-center flex-wrap gap-y-0.5"><span>${p.title}</span>${scopeTag}</div>
+                  <div class="text-[10.5px] opacity-70 truncate mt-0.5" title="${p.detail}">${p.detail}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
       ` : `
         <div class="glass-card p-10 text-center" style="background:${neutralCardBg}">
@@ -986,7 +1085,7 @@
               : 'opacity-75 hover:opacity-100'
           }">
             <img src="${m.img}" alt="${m.shortName}" class="w-6 h-6 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" />
-            <span>${m.shortName}</span>
+            <span>${m.shortName}</span>${hasSpecialPromo(m.id) ? `<span class="px-1 py-[1px] rounded text-[8.5px] font-extrabold ${isLight ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950'}">KM</span>` : ''}
           </button>
         `;
       }).join('');
@@ -1069,6 +1168,7 @@
         `• Phiên bản: ${ctx.market.label} (${edition})`,
         `• Giá ưu đãi: ${fmtFull(price)} (${status})`,
         `• Trả góp: trả trước chỉ từ ${down.toLocaleString('vi-VN')} ₫ (${Math.round(state.downRatio * 100)}%)`,
+        ...getActivePromosForModel(ctx.model.id).filter(p => p.expires).map(p => `• ${p.icon} ${p.title}: ${p.detail}`),
         `• Thu cũ lên đời trợ giá cao · Bảo hành 1 đổi 1`,
         `📍 Hoàng Phát 360: 358-360 Trần Hưng Đạo Q.5 | 114 Tôn Thất Tùng Q.1 | 485A Nguyễn Thị Thập Q.7`,
         `☎️ Hotline: 1900.2018`
