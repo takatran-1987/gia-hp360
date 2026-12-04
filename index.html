@@ -1363,7 +1363,7 @@
         const isHit = q && col.name.toLowerCase().includes(q);
         const rowsHtml = filteredRows.map(row => {
           const pair = row.cells[col.key] || [null, null];
-          const tiles = [0, 1].map(eIdx => {
+          const tiles = market.editions.map((_, eIdx) => {
             const entry = pair[eIdx];
             if (!entry) {
               return `<div class="h-[52px] rounded-xl border border-dashed ${isLight ? 'border-slate-200/70' : 'border-white/10'} opacity-30"></div>`;
@@ -1395,7 +1395,7 @@
             `;
           }).join('');
 
-          return `<div class="grid grid-cols-2 gap-1.5">${tiles}</div>`;
+          return `<div class="grid ${market.editions.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5">${tiles}</div>`;
         }).join('');
 
         return `
@@ -1832,6 +1832,18 @@
     }
 
     function resolveColorStyle(colorName, builtinModel) {
+      let alias = normKey(colorName);
+      if (alias === 'starlight') alias = 'anh sao';
+      if (alias === 'trang' || alias === 'silver') alias = 'bac';
+      if (alias === 'space gray' || alias === 'space grey') alias = 'xam';
+      if (alias === 'space black' || alias === 'midnight') alias = 'den';
+      if (builtinModel && Array.isArray(builtinModel.colors)) {
+        const hit = builtinModel.colors.find(bc => {
+          const bk = normKey(bc.name);
+          return bk === alias || bk.includes(alias) || alias.includes(bk);
+        });
+        if (hit) return { hex: hit.hex, img: hit.img, gradDark: hit.gradDark, gradLight: hit.gradLight };
+      }
       const nk = normKey(colorName);
       if (builtinModel && Array.isArray(builtinModel.colors)) {
         const exact = builtinModel.colors.find(bc => {
