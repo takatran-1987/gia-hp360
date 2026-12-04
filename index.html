@@ -194,7 +194,7 @@
           <svg class="w-3.5 h-3.5 opacity-50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
           </svg>
-          <input id="searchInput" type="text" placeholder="Tìm máy: 16pm, 15pm, 256..." class="w-full pl-8 pr-7 py-1.5 rounded-full text-xs glass-pill outline-none focus:border-cyan-400/70 transition placeholder:opacity-50" autocomplete="off" />
+          <input id="searchInput" type="text" placeholder="Tìm nhanh: 16pm, ipad pro, mini 7..." class="w-full pl-8 pr-7 py-1.5 rounded-full text-xs glass-pill outline-none focus:border-cyan-400/70 transition placeholder:opacity-50" autocomplete="off" />
           <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs opacity-60 hover:opacity-100">✕</button>
           <div id="searchDropdown" class="hidden absolute right-0 top-full mt-2 w-72 rounded-2xl dock p-1.5 z-50 space-y-1 max-h-80 overflow-y-auto"></div>
         </div>
@@ -233,10 +233,9 @@
 
   </div>
 
-  <!-- Floating Zero-Scroll Series Dock -->
-  <nav id="bottomDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 max-w-[96vw] flex flex-col items-center gap-1.5">
-    <div id="subModelBar" class="dock rounded-full px-1.5 py-1 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[94vw]"></div>
-    <div id="dockItems" class="dock rounded-full p-1 flex items-center gap-1"></div>
+  <!-- Floating Category Switcher Dock -->
+  <nav id="bottomDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 max-w-[96vw] flex flex-col items-center">
+    <div id="dockItems" class="dock rounded-full p-1 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[96vw]"></div>
   </nav>
 
   <!-- Spotlight All-Models Grid Picker Modal -->
@@ -942,6 +941,152 @@
             ]
           }
         ]
+      },
+      {
+        id: 'ipad-pro-m5-13',
+        category: 'ipad',
+        name: 'iPad Pro M5 13"',
+        shortName: 'Pro M5 13"',
+        img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMTJlODEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNzI3MmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiMyNzI3MmEiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==',
+        specs: ['Màn 13" OLED', 'Chip Apple M5'],
+        url: 'https://hoangphat360.vn/collections/ipad-pro-m4-15',
+        colors: [
+          { key: 'den', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMTJlODEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNzI3MmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiMyNzI3MmEiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Đen Không Gian', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'bac', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Bạc', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'wifi', label: 'WiFi', editions: ['Nhập khẩu', 'Chính hãng'],
+            rows: [
+              { cap: '256GB', retail: 39990, cells: { den: [[33500, true, false], [37500, true, false]], bac: [[33500, true, false], [37500, true, false]] } },
+              { cap: '512GB', retail: 45590, cells: { den: [[39500, true, false], [42500, true, false]], bac: [[39500, false, true], [42500, true, false]] } },
+              { cap: '1TB', retail: 56790, cells: { den: [[43990, true, false], null], bac: [[43990, false, true], null] } },
+              { cap: '2TB Nano', retail: 73590, cells: { den: [[47000, false, true], null], bac: [[47000, false, true], null] } },
+            ]
+          },
+          {
+            id: '5g', label: 'WiFi + 5G', editions: ['Nhập khẩu', 'Chính hãng'],
+            rows: [
+              { cap: '256GB', retail: 45590, cells: { den: [[35000, true, false], null], bac: [[35000, true, false], null] } },
+              { cap: '512GB', retail: 51190, cells: { den: [[39900, true, false], null], bac: [[39900, false, true], null] } },
+              { cap: '1TB', retail: 62390, cells: { den: [[51500, false, true], null], bac: [[51500, false, true], null] } },
+              { cap: '2TB', retail: 73590, cells: { den: [[49000, false, true], [71500, false, true]], bac: [[49000, false, true], [71500, false, true]] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ipad-pro-m5-11',
+        category: 'ipad',
+        name: 'iPad Pro M5 11"',
+        shortName: 'Pro M5 11"',
+        img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==',
+        specs: ['Màn 11" OLED', 'Chip Apple M5'],
+        url: 'https://hoangphat360.vn/collections/ipad-pro-m4-14',
+        colors: [
+          { key: 'den', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMTJlODEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNzI3MmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiMyNzI3MmEiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Đen Không Gian', hex: '#1e293b', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'bac', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Bạc', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'wifi', label: 'WiFi', editions: ['Nhập khẩu'],
+            rows: [
+              { cap: '256GB', retail: null, cells: { den: [[29500, true, false]], bac: [[29500, true, false]] } },
+            ]
+          },
+          {
+            id: '5g', label: 'WiFi + 5G', editions: ['Nhập khẩu'],
+            rows: [
+              { cap: '256GB', retail: 35590, cells: { den: [[34500, true, false]], bac: [[34500, true, false]] } },
+              { cap: '512GB', retail: null, cells: { den: [[41990, false, true]], bac: [[41990, false, true]] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ipad-air-m4-11',
+        category: 'ipad',
+        name: 'iPad Air M4 11"',
+        shortName: 'Air M4 11"',
+        img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3ZGQzZmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiM3ZGQzZmMiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==',
+        specs: ['Màn 11" Retina', 'Chip Apple M4'],
+        url: 'https://hoangphat360.vn/collections/ipad-air-m4-11',
+        colors: [
+          { key: 'xam', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFlMjkzYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZjc2NmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0NzU1NjkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiM0NzU1NjkiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Xám', hex: '#475569', gradDark: 'linear-gradient(145deg, rgba(71,85,105,0.58) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'xanh', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3ZGQzZmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiM3ZGQzZmMiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Xanh', hex: '#7dd3fc', gradDark: 'linear-gradient(145deg, rgba(56,189,248,0.45) 0%, rgba(15,35,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #d8f1fe 0%, #f0f9ff 42%, #ffffff 100%)' },
+          { key: 'tim', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0YzFkOTUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNjNGI1ZmQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNjNGI1ZmQiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Tím', hex: '#c4b5fd', gradDark: 'linear-gradient(145deg, rgba(167,139,250,0.46) 0%, rgba(42,24,72,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ede9fe 0%, #f5f3ff 42%, #ffffff 100%)' },
+          { key: 'sao', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5MjQwMGUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmNWViZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNmNWViZDYiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Ánh Sao', hex: '#f5ebd6', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.42) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'wifi', label: 'WiFi', editions: ['Nhập khẩu'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xam: [[18300, true, false]], xanh: [[18300, true, false]], tim: [[18300, true, false]], sao: [[18300, true, false]] } },
+            ]
+          },
+          {
+            id: '5g', label: 'WiFi + 5G', editions: ['Nhập khẩu'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xam: [[22200, true, false]], xanh: [[22200, true, false]], tim: [[22200, false, true]], sao: [[22200, false, true]] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ipad-gen-11',
+        category: 'ipad',
+        name: 'iPad Gen 11',
+        shortName: 'iPad Gen 11',
+        img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VjNDg5OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4MzE4NDMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOWE4ZDQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNmOWE4ZDQiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==',
+        specs: ['Màn 11" Retina', 'Chip A16'],
+        url: 'https://hoangphat360.vn/',
+        colors: [
+          { key: 'bac', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Bạc', hex: '#e2e8f0', gradDark: 'linear-gradient(145deg, rgba(148,163,184,0.42) 0%, rgba(30,41,59,0.86) 100%)', gradLight: 'linear-gradient(165deg, #e5e9f0 0%, #f8fafc 42%, #ffffff 100%)' },
+          { key: 'xanh', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3ZGQzZmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiM3ZGQzZmMiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Xanh', hex: '#7dd3fc', gradDark: 'linear-gradient(145deg, rgba(56,189,248,0.45) 0%, rgba(15,35,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #d8f1fe 0%, #f0f9ff 42%, #ffffff 100%)' },
+          { key: 'hong', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VjNDg5OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4MzE4NDMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOWE4ZDQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNmOWE4ZDQiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Hồng', hex: '#f9a8d4', gradDark: 'linear-gradient(145deg, rgba(244,114,182,0.46) 0%, rgba(65,18,45,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fce0ef 0%, #fdf2f8 42%, #ffffff 100%)' },
+          { key: 'vang', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTUgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VhYjMwOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNhMTYyMDciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZGUwNDciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxNDMiIGhlaWdodD0iMTg4IiByeD0iMTgiIGZpbGw9IiNmZGUwNDciIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMjkiIGhlaWdodD0iMTc0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMjMiIGhlaWdodD0iMTY4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3Ny41IiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTkuNSIgeT0iMTc4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Vàng', hex: '#fde047', gradDark: 'linear-gradient(145deg, rgba(234,179,8,0.46) 0%, rgba(60,44,10,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fef08a 0%, #fefce8 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'wifi', label: 'WiFi', editions: ['Nhập khẩu'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { bac: [[11300, true, false]], xanh: [[11300, true, false]], hong: [[11300, true, false]], vang: [[11300, false, true]] } },
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ipad-mini-7',
+        category: 'ipad',
+        name: 'iPad Mini 7',
+        shortName: 'iPad Mini 7',
+        img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAgMTkwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0YzFkOTUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNjNGI1ZmQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTc4IiByeD0iMTgiIGZpbGw9IiNjNGI1ZmQiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMTQiIGhlaWdodD0iMTY0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTU4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3MC4wIiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTIuMCIgeT0iMTY4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==',
+        specs: ['Màn 8.3" Retina', 'Chip A17 Pro'],
+        url: 'https://hoangphat360.vn/collections/ipad-mini-7-2024',
+        colors: [
+          { key: 'xam', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAgMTkwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFlMjkzYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZjc2NmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0NzU1NjkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTc4IiByeD0iMTgiIGZpbGw9IiM0NzU1NjkiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMTQiIGhlaWdodD0iMTY0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTU4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3MC4wIiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTIuMCIgeT0iMTY4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Xám', hex: '#475569', gradDark: 'linear-gradient(145deg, rgba(71,85,105,0.58) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'xanh', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAgMTkwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3ZGQzZmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTc4IiByeD0iMTgiIGZpbGw9IiM3ZGQzZmMiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMTQiIGhlaWdodD0iMTY0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTU4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3MC4wIiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTIuMCIgeT0iMTY4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Xanh', hex: '#7dd3fc', gradDark: 'linear-gradient(145deg, rgba(56,189,248,0.45) 0%, rgba(15,35,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #d8f1fe 0%, #f0f9ff 42%, #ffffff 100%)' },
+          { key: 'tim', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAgMTkwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0YzFkOTUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNjNGI1ZmQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTc4IiByeD0iMTgiIGZpbGw9IiNjNGI1ZmQiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMTQiIGhlaWdodD0iMTY0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTU4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3MC4wIiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTIuMCIgeT0iMTY4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Tím', hex: '#c4b5fd', gradDark: 'linear-gradient(145deg, rgba(167,139,250,0.46) 0%, rgba(42,24,72,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ede9fe 0%, #f5f3ff 42%, #ffffff 100%)' },
+          { key: 'sao', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAgMTkwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5MjQwMGUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmNWViZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTExODI3IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTc4IiByeD0iMTgiIGZpbGw9IiNmNWViZDYiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxMTQiIGhlaWdodD0iMTY0IiByeD0iMTIiIGZpbGw9IiMwYjBmMTkiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxMDgiIGhlaWdodD0iMTU4IiByeD0iOSIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI3MC4wIiBjeT0iMTQuNSIgcj0iMS44IiBmaWxsPSIjMzM0MTU1Ii8+CiAgPHJlY3QgeD0iNTIuMCIgeT0iMTY4IiB3aWR0aD0iMzYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjUpIi8+Cjwvc3ZnPg==', name: 'Ánh Sao', hex: '#f5ebd6', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.42) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'wifi', label: 'WiFi', editions: ['Nhập khẩu', 'Chính hãng'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xam: [[14200, true, false], [14600, true, false]], xanh: [[14200, true, false], [14600, true, false]], tim: [[14200, true, false], [14600, true, false]], sao: [[14200, true, false], [14600, true, false]] } },
+              { cap: '256GB', retail: null, cells: { xam: [[17500, true, false], [17990, true, false]], xanh: [[17500, false, true], [17990, true, false]], tim: [[17500, true, false], [17990, true, false]], sao: [[17500, false, true], [17990, true, false]] } },
+              { cap: '512GB', retail: 21999, cells: { xam: [null, [19990, true, false]], xanh: [null, [19990, false, true]], tim: [null, [19990, false, true]], sao: [null, [19990, false, true]] } },
+            ]
+          },
+          {
+            id: '5g', label: 'WiFi + 5G', editions: ['Chính hãng', 'Nhập khẩu'],
+            rows: [
+              { cap: '128GB', retail: 17999, cells: { xam: [[16390, true, false], null], xanh: [[16390, true, false], null], tim: [[16390, false, true], null], sao: [[16390, false, true], null] } },
+              { cap: '256GB', retail: 20499, cells: { xam: [[19300, true, false], [19500, true, false]], xanh: [[19300, false, true], [19500, false, true]], tim: [[19300, true, false], [19500, false, true]], sao: [[19300, false, true], [19500, false, true]] } },
+              { cap: '512GB', retail: 25999, cells: { xam: [[24200, false, true], null], xanh: [[24200, false, true], null], tim: [[24200, false, true], null], sao: [[24200, false, true], null] } },
+            ]
+          }
+        ]
       }
     ];
 
@@ -1348,12 +1493,16 @@
         });
       });
 
-      // Helper: Extract series key ("18", "17", "16", "15", "14", "12")
-      function getSeriesKey(m) {
-        if (/duo/i.test(m.name || '')) return '18';
-        if (/air/i.test(m.name || '')) return '17';
-        const match = String(m.name || '').match(/iPhone\s+(\d+)/i);
-        return match ? match[1] : 'Khác';
+      // Category Switcher Dock (iPhone · iPad · MacBook · Watch · AirPods)
+      const CATEGORIES = [
+        { id: 'iphone', label: 'iPhone', icon: '📱' },
+        { id: 'ipad', label: 'iPad', icon: '📲' },
+        { id: 'macbook', label: 'MacBook', icon: '💻', external: 'https://laptop.hoangphat360.vn' },
+        { id: 'watch', label: 'Watch', icon: '⌚', external: 'https://hoangphat360.vn/collections/apple-watch' },
+        { id: 'airpods', label: 'AirPods', icon: '🎧', external: 'https://hoangphat360.vn/collections/tai-nghe' },
+      ];
+      function getCategory(m) {
+        return m.category || 'iphone';
       }
       function selectModel(mId) {
         state.modelId = mId;
@@ -1366,66 +1515,49 @@
         render();
       }
 
-      // 1. Series Tabs (Zero-scroll bottom bar)
-      const seriesList = [];
-      for (const m of MODELS) {
-        const sk = getSeriesKey(m);
-        if (!seriesList.includes(sk)) seriesList.push(sk);
-      }
-      const activeSeries = getSeriesKey(model);
-      const seriesModels = MODELS.filter(m => getSeriesKey(m) === activeSeries);
+      const activeCat = getCategory(model);
+      const catModels = MODELS.filter(m => getCategory(m) === activeCat);
 
-      // 2. Sub-model pills for the active series (right above series dock)
-      const subBar = document.getElementById('subModelBar');
-      subBar.innerHTML = seriesModels.map(m => {
-        const active = m.id === model.id;
+      // 1-Row Category Switcher Dock
+      const dock = document.getElementById('dockItems');
+      dock.innerHTML = CATEGORIES.map(c => {
+        const active = c.id === activeCat;
+        const hasModels = MODELS.some(m => getCategory(m) === c.id);
+        const catHasKm = hasModels && MODELS.some(m => getCategory(m) === c.id && hasSpecialPromo(m.id));
         return `
-          <button type="button" data-model="${m.id}" class="sub-model-btn shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
+          <button type="button" data-cat="${c.id}" ${c.external ? `data-ext="${c.external}"` : ''} class="cat-btn shrink-0 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
             active
-              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/50')
-              : 'opacity-75 hover:opacity-100'
+              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)]')
+              : 'opacity-80 hover:opacity-100'
           }">
-            <img src="${m.img}" alt="${m.shortName}" class="w-4 h-4 object-contain" />
-            <span>${m.shortName}</span>${hasSpecialPromo(m.id) ? `<span class="px-1 py-[1px] rounded text-[8px] font-extrabold ${isLight ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950'}">KM</span>` : ''}
+            <span>${c.icon}</span>
+            <span>${c.label}</span>${catHasKm ? `<span class="w-1.5 h-1.5 rounded-full ${active ? (isLight ? 'bg-rose-400' : 'bg-slate-950') : 'bg-amber-400'}"></span>` : ''}
           </button>
         `;
       }).join('');
-      subBar.querySelectorAll('.sub-model-btn').forEach(btn => {
-        btn.addEventListener('click', () => selectModel(btn.dataset.model));
-      });
 
-      // 3. Main Series Dock (always fits on 1 screen, zero horizontal scrolling!)
-      const dock = document.getElementById('dockItems');
-      dock.innerHTML = seriesList.map(sk => {
-        const active = sk === activeSeries;
-        const seriesHasKm = MODELS.some(m => getSeriesKey(m) === sk && hasSpecialPromo(m.id));
-        return `
-          <button type="button" data-series="${sk}" class="series-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1 ${
-            active
-              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)]')
-              : 'opacity-75 hover:opacity-100'
-          }">
-            <span>${sk} Series</span>${seriesHasKm ? `<span class="w-1.5 h-1.5 rounded-full ${active ? (isLight ? 'bg-rose-400' : 'bg-slate-950') : 'bg-amber-400'}"></span>` : ''}
-          </button>
-        `;
-      }).join('') + `
-        <button type="button" id="dockAllBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold opacity-80 hover:opacity-100 transition border-l ${isLight ? 'border-slate-200' : 'border-white/15'} ml-0.5 pl-3">
-          ☰ Tất cả
-        </button>
-      `;
-
-      dock.querySelectorAll('.series-btn').forEach(btn => {
+      dock.querySelectorAll('.cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const firstInSeries = MODELS.find(m => getSeriesKey(m) === btn.dataset.series);
-          if (firstInSeries) selectModel(firstInSeries.id);
+          const catId = btn.dataset.cat;
+          const firstInCat = MODELS.find(m => getCategory(m) === catId);
+          if (firstInCat) {
+            if (catId === activeCat) {
+              openPickerModal();
+            } else {
+              selectModel(firstInCat.id);
+            }
+          } else if (btn.dataset.ext) {
+            window.open(btn.dataset.ext, '_blank', 'noopener');
+          }
         });
       });
-      document.getElementById('dockAllBtn').addEventListener('click', () => openPickerModal());
 
-      // 4. Populate Spotlight Grid Picker Modal
+      // Populate Spotlight Grid Picker Modal for active category
       function openPickerModal() {
+        const pTitle = document.querySelector('#pickerCard h3');
+        if (pTitle) pTitle.textContent = activeCat === 'ipad' ? 'Chọn dòng iPad' : 'Chọn dòng iPhone';
         const pGrid = document.getElementById('pickerGrid');
-        pGrid.innerHTML = MODELS.map(m => {
+        pGrid.innerHTML = catModels.map(m => {
           const active = m.id === model.id;
           return `
             <button type="button" data-model="${m.id}" class="pick-item rounded-2xl p-3 border text-center flex flex-col items-center gap-2 transition cursor-pointer ${
@@ -1630,12 +1762,20 @@
     // KẾT NỐI LIVE GOOGLE SHEET "BẢNG GIÁ 360" (DÁN LINK WEB APP APPS SCRIPT VÀO ĐÂY)
     // =========================================================================
     const LIVE_CONFIG = {
-      // Sau khi Triển khai apps-script/GiaHP360_API.gs thành Web App, dán URL vào đây:
-      API_URL: '',
+      // API Web App kết nối trực tiếp tab iPhone V2 của BẢNG GIÁ 360:
+      API_URL: 'https://script.google.com/macros/s/AKfycbw0Du9xhgYHENGTlb8BnlC-XyQXfELVzbLmf1HYd6GlNPruOju8vH1EexSDqxCxsnWJ/exec',
       AUTO_REFRESH_MS: 5 * 60 * 1000, // Tự làm mới mỗi 5 phút
     };
 
+    const BUILTIN_CATALOG = MODELS.map(m => ({ ...m }));
+
     const DEFAULT_COLOR_STYLES = {
+      'sa mạc': { hex: '#c8a98a', img: './assets/samac16.webp', gradDark: 'linear-gradient(145deg, rgba(200,169,138,0.48) 0%, rgba(56,40,26,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f3e4d3 0%, #fbf6f0 42%, #ffffff 100%)' },
+      'tự nhiên': { hex: '#a8a29e', img: './assets/tunhien16.webp', gradDark: 'linear-gradient(145deg, rgba(168,162,158,0.45) 0%, rgba(41,37,36,0.88) 100%)', gradLight: 'linear-gradient(165deg, #e7e5e4 0%, #f5f5f4 42%, #ffffff 100%)' },
+      'tím': { hex: '#6b21a8', img: './assets/14p-tim.webp', gradDark: 'linear-gradient(145deg, rgba(107,33,168,0.56) 0%, rgba(35,12,58,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ead8fc 0%, #f8f2ff 42%, #ffffff 100%)' },
+      'vàng': { hex: '#d4af37', img: './assets/14p-vang.webp', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.48) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+      'hồng': { hex: '#f9a8d4', img: './assets/15-hong.webp', gradDark: 'linear-gradient(145deg, rgba(244,114,182,0.46) 0%, rgba(65,18,45,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fce0ef 0%, #fdf2f8 42%, #ffffff 100%)' },
+      'xanh lá': { hex: '#bbf7d0', img: './assets/15-xanhla.webp', gradDark: 'linear-gradient(145deg, rgba(34,197,94,0.42) 0%, rgba(14,48,28,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dcfce7 0%, #f0fdf4 42%, #ffffff 100%)' },
       'đen': { hex: '#1e293b', img: './assets/den.webp', gradDark: 'linear-gradient(145deg, rgba(51,65,85,0.62) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
       'đỏ': { hex: '#9f1239', img: './assets/do.webp', gradDark: 'linear-gradient(145deg, rgba(159,18,57,0.58) 0%, rgba(45,10,24,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f9d5e2 0%, #fff1f4 42%, #ffffff 100%)' },
       'xanh glacier': { hex: '#0284c7', img: './assets/xanh.webp', gradDark: 'linear-gradient(145deg, rgba(2,132,199,0.56) 0%, rgba(12,35,64,0.88) 100%)', gradLight: 'linear-gradient(165deg, #cce9fc 0%, #eef8ff 42%, #ffffff 100%)' },
@@ -1646,12 +1786,38 @@
       'cam': { hex: '#ea580c', img: './assets/cam17.webp', gradDark: 'linear-gradient(145deg, rgba(234,88,12,0.56) 0%, rgba(58,22,8,0.88) 100%)', gradLight: 'linear-gradient(165deg, #fedcc0 0%, #fff6ed 42%, #ffffff 100%)' },
     };
 
-    function resolveColorStyle(name) {
-      const lower = String(name || '').toLowerCase();
+    function normKey(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function findBuiltinModel(name) {
+      const nk = normKey(name);
+      return BUILTIN_CATALOG.find(b => normKey(b.name) === nk || normKey(b.shortName) === nk);
+    }
+
+    function resolveColorStyle(colorName, builtinModel) {
+      const nk = normKey(colorName);
+      if (builtinModel && Array.isArray(builtinModel.colors)) {
+        const exact = builtinModel.colors.find(bc => {
+          const bk = normKey(bc.name);
+          return bk === nk || bk.includes(nk) || nk.includes(bk);
+        });
+        if (exact) return { hex: exact.hex, img: exact.img, gradDark: exact.gradDark, gradLight: exact.gradLight };
+      }
+      const lower = String(colorName || '').toLowerCase();
       for (const [k, style] of Object.entries(DEFAULT_COLOR_STYLES)) {
         if (lower.includes(k)) return style;
       }
       return DEFAULT_COLOR_STYLES['đen'];
+    }
+
+    function normalizeMarketId(label, rawId) {
+      const l = normKey(label);
+      if (/like new|99|cu|used/.test(l)) return 'likenew';
+      if (/^za\b/.test(l)) return 'za';
+      if (/\bll\b|my/.test(l)) return 'll';
+      if (/\bvn\b|chinh hang/.test(l)) return 'vn';
+      return rawId || 'default';
     }
 
     async function fetchLiveSheetData(silent) {
@@ -1667,21 +1833,34 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const payload = await res.json();
         if (Array.isArray(payload.models) && payload.models.length > 0) {
-          MODELS.length = 0;
-          payload.models.forEach(m => {
+          const keptOtherCats = BUILTIN_CATALOG.filter(m => (m.category || 'iphone') !== 'iphone');
+          const liveIphones = payload.models.map(m => {
+            const b = findBuiltinModel(m.name);
             const colors = (m.colors || []).map(c => {
-              const st = resolveColorStyle(c.name);
+              const st = resolveColorStyle(c.name, b);
               return { ...st, ...c };
             });
-            MODELS.push({
+            const markets = (m.markets || []).map(mk => ({
+              ...mk,
+              id: normalizeMarketId(mk.label, mk.id),
+            }));
+            return {
               ...m,
-              img: m.img || (colors[1]?.img || colors[0]?.img || './assets/do.webp'),
+              id: b ? b.id : m.id,
+              category: 'iphone',
+              specs: b ? b.specs : (m.specs || ['Hoàng Phát 360']),
+              url: b ? b.url : m.url,
+              img: (b && b.img) || (colors[1]?.img || colors[0]?.img || './assets/do.webp'),
               colors,
-            });
+              markets,
+            };
           });
+          MODELS.length = 0;
+          liveIphones.forEach(m => MODELS.push(m));
+          keptOtherCats.forEach(m => MODELS.push(m));
           if (!MODELS.some(m => m.id === state.modelId)) state.modelId = MODELS[0].id;
           render();
-          if (!silent) showToast('Đã cập nhật live lúc ' + (payload.updatedAt || 'vừa xong'));
+          if (!silent) showToast('Đã đồng bộ live từ BẢNG GIÁ 360 lúc ' + (payload.updatedAt || 'vừa xong'));
         }
       } catch (err) {
         if (!silent) showToast('Không kết nối được Sheet API: ' + err.message);
