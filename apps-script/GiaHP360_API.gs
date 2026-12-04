@@ -1,26 +1,14 @@
 /**
  * ============================================================================
- * HOÀNG PHÁT 360 — API ĐỒNG BỘ BẢNG GIÁ 360 <-> gia.hoangphat360.vn
+ * HOÀNG PHÁT 360 — API ĐỒNG BỘ TRỰC TIẾP TAB "iPhone" GỐC <-> gia.hoangphat360.vn (v3)
  * ============================================================================
- * 1. Đọc trực tiếp tab "iPhone V2" (giá + màu chữ Đen/Đỏ nhân viên tô tay + ô tích Tồn ngoài)
- *    và xuất JSON cho web gia.hoangphat360.vn qua doGet().
- * 2. Đồng bộ giá tự động từ web Haravan (hoangphat360.vn) về tab "_Sync_Web"
- *    mà không ghi đè màu tô tay hay ô tích Tồn ngoài.
- *
- * Cách triển khai API cho gia.hoangphat360.vn:
- * 1. Mở Google Sheet "BẢNG GIÁ 360" -> Tiện ích mở rộng -> Apps Script.
- * 2. Dán toàn bộ code này vào và Lưu.
- * 3. Bấm "Triển khai" (Deploy) -> "Tạo bản triển khai mới" (New deployment):
- *    - Loại: Ứng dụng web (Web app)
- *    - Thực thi với tư cách: Tôi (Me)
- *    - Ai có quyền truy cập: Bất kỳ ai (Anyone)
- * 4. Copy URL Web App (https://script.google.com/macros/s/.../exec)
- *    dán vào LIVE_CONFIG.API_URL trong file index.html của gia.hoangphat360.vn.
+ * Đọc trực tiếp từ tab gốc "iPhone" (giá + màu chữ Đen/Đỏ hoặc nền Đỏ nhân viên
+ * tô hằng ngày + ô tích Gọi hàng nếu có) và trả JSON cho gia.hoangphat360.vn.
  */
 
 const HP360_CONFIG = {
   DOMAIN: 'https://hoangphat360.vn',
-  SOURCE_SHEET: 'iPhone V2',
+  SOURCE_SHEET: 'iPhone',
   SYNC_SHEET: '_Sync_Web',
   COLLECTIONS: [
     { handle: 'dien-thoai', group: 'iPhone' },
@@ -38,7 +26,7 @@ function onOpen() {
 }
 
 /**
- * Web App Endpoint: Trả JSON toàn bộ bảng giá iPhone V2 kèm màu chữ Đen/Đỏ & ô tích Tồn ngoài
+ * Web App Endpoint: Trả JSON toàn bộ bảng giá trực tiếp từ tab gốc "iPhone"
  */
 function doGet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -49,15 +37,16 @@ function doGet() {
 
   const lastRow = sheet.getLastRow();
   const lastCol = sheet.getLastColumn();
-  if (lastRow < 4) {
+  if (lastRow < 3) {
     return jsonResponse_({ models: [], updatedAt: formatNow_() });
   }
 
   const range = sheet.getRange(1, 1, lastRow, lastCol);
   const values = range.getValues();
   const fontColors = range.getFontColors();
+  const bgColors = range.getBackgrounds();
 
-  const models = parseIphoneV2Sheet_(values, fontColors);
+  const models = parseRawIphoneSheet_(values, fontColors, bgColors);
   return jsonResponse_({
     source: HP360_CONFIG.SOURCE_SHEET,
     updatedAt: formatNow_(),
@@ -76,112 +65,248 @@ function formatNow_() {
 }
 
 /**
- * Nhận diện màu chữ Đỏ (hết hàng) vs Đen (sẵn hàng) từ mã hex của Google Sheets
+ * Nhận diện màu Đỏ (chữ đỏ hoặc tô nền đỏ/hồng) từ mã hex của Google Sheets
  */
-function isRedFont_(hex) {
+function isRedHex_(hex) {
   if (!hex || typeof hex !== 'string') return false;
-  const clean = hex.replace('#', '').trim();
+  const clean = hex.replace('#', '').trim().toLowerCase();
   if (clean.length !== 6) return false;
+  if (clean === 'ffffff' || clean === '000000') return false;
   const r = parseInt(clean.slice(0, 2), 16);
   const g = parseInt(clean.slice(2, 4), 16);
   const b = parseInt(clean.slice(4, 6), 16);
-  return r >= 150 && (r - g) >= 45 && (r - b) >= 45;
+  return r >= 120 && (r - g) >= 35 && (r - b) >= 35;
 }
 
 /**
- * Chuẩn hoá giá về đơn vị nghìn đồng (VD: 39990000 -> 39990)
+ * Chuẩn hoá giá về đơn vị nghìn đồng (VD: 39990000 -> 39990, 39.99 -> 39990, "39.990" -> 39990)
  */
 function toThousands_(val) {
-  const n = Number(val);
+  if (val === null || val === undefined || val === '' || typeof val === 'boolean') return null;
+  let n = val;
+  if (typeof val === 'string') {
+    const cleaned = val.trim().replace(/[₫đ\s]/gi, '');
+    if (!cleaned || !/\d/.test(cleaned)) return null;
+    // Nếu dạng "39.990" hoặc "39,990" hoặc "39.990.000"
+    if (/^\d{1,3}([.,]\d{3})+$/.test(cleaned)) {
+      n = Number(cleaned.replace(/[.,]/g, ''));
+    } else {
+      n = Number(cleaned.replace(',', '.'));
+    }
+  }
+  n = Number(n);
   if (!isFinite(n) || n <= 0) return null;
   if (n >= 1000000) return Math.round(n / 1000);
   if (n < 200) return Math.round(n * 1000);
   return Math.round(n);
 }
 
+function normStr_(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
- * Đọc cấu trúc các khối đời máy trên tab iPhone V2
+ * Nhận diện tên đời máy từ cột A (hỗ trợ cả viết tắt như "18pm", "16p", "14pm" lẫn tên đầy đủ)
  */
-function parseIphoneV2Sheet_(values, fontColors) {
+function parseModelHeader_(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  if (/^(64|128|256|512)\s*GB$|^(1|2)\s*TB$/i.test(s)) return null;
+  const n = normStr_(s);
+  if (/^(vn|ll|za|zp|ch|jp|kh|my|like new|likenew|99|cu|new|active|dung luong|mau|gia|note|ghi chu)/.test(n)) return null;
+
+  // Dạng viết tắt: 18pm, 17pm, 16pm, 15pm, 14pm, 13pm, 12pm, 11pm, 18p, 17p, 16p...
+  let m = n.match(/^(?:iphone\s*)?(1[1-9])\s*(pm|pro\s*max)$/i);
+  if (m) return 'iPhone ' + m[1] + ' Pro Max';
+
+  m = n.match(/^(?:iphone\s*)?(1[1-9])\s*(p|pro)$/i);
+  if (m) return 'iPhone ' + m[1] + ' Pro';
+
+  m = n.match(/^(?:iphone\s*)?(1[1-9])\s*(plus|\+)$/i);
+  if (m) return 'iPhone ' + m[1] + ' Plus';
+
+  m = n.match(/^(?:iphone\s*)?(1[1-9])\s*(mini|e)$/i);
+  if (m) return 'iPhone ' + m[1] + (m[2].toLowerCase() === 'e' ? 'e' : ' Mini');
+
+  m = n.match(/^(?:iphone\s*)?(1[1-9])$/i);
+  if (m) return 'iPhone ' + m[1];
+
+  if (/^(?:iphone\s*)?duo$/i.test(n)) return 'iPhone Duo';
+  if (/^(?:iphone\s*)?(17\s*)?air$/i.test(n)) return 'iPhone Air';
+  if (/^iphone\s+/i.test(s)) return s.replace(/\s+/g, ' ');
+  return null;
+}
+
+/**
+ * Kiểm tra xem 1 dòng có phải dòng tiêu đề màu sắc hay không (VD: Đỏ | XANH | BẠC | ĐEN)
+ */
+function extractColorBlocks_(row) {
+  const COLOR_RE = /(den|do|xanh|bac|trang|cam|tim|vang|hong|titan|sa mac|tu nhien|xam|anh sao|midnight|starlight|gold|silver|blue|black|white|purple|red|green|pink|yellow|natural|desert|graphite|night|star)/i;
+  const blocks = [];
+  let retailCol = -1;
+
+  for (let c = 1; c < row.length; c++) {
+    const raw = String(row[c] || '').trim();
+    if (!raw) continue;
+    const n = normStr_(raw);
+    if (/gia\s*hang|^hang$|niem\s*yet/.test(n)) {
+      retailCol = c;
+      continue;
+    }
+    if (COLOR_RE.test(n) && !/new|active|seal|99|like|esim|sim|vn|ll|za/.test(n)) {
+      blocks.push({ key: 'c' + blocks.length, name: raw, startCol: c, endCol: row.length - 1 });
+    }
+  }
+
+  if (blocks.length < 2) return null;
+
+  for (let i = 0; i < blocks.length; i++) {
+    if (i + 1 < blocks.length) {
+      blocks[i].endCol = blocks[i + 1].startCol - 1;
+    } else if (retailCol > blocks[i].startCol) {
+      blocks[i].endCol = retailCol - 1;
+    } else {
+      const span = blocks.length >= 2 ? (blocks[1].startCol - blocks[0].startCol) : 4;
+      blocks[i].endCol = Math.min(row.length - 1, blocks[i].startCol + span - 1);
+    }
+  }
+  return { blocks: blocks, retailCol: retailCol };
+}
+
+/**
+ * Đọc động toàn bộ bố cục tab gốc "iPhone" (hỗ trợ mọi số cột/màu, tên viết tắt, màu chữ & nền Đỏ)
+ */
+function parseRawIphoneSheet_(values, fontColors, bgColors) {
   const models = [];
   let currentModel = null;
   let currentMarket = null;
-  let colorCols = []; // [{ key, name, newCol, newCallCol, actCol, actCallCol }]
+  let colorBlocks = [];
   let retailCol = -1;
+  let edOffsets = [0, 2]; // Mặc định offset trong mỗi khối màu
 
-  for (let r = 2; r < values.length; r++) {
+  for (let r = 0; r < values.length; r++) {
     const row = values[r];
     const colA = String(row[0] || '').trim();
-    if (!colA) continue;
 
-    // 1. Dòng tiêu đề đời máy (VD: "iPhone 18 Pro Max", "iPhone 17 Pro"...)
-    if (/^iPhone\s+/i.test(colA)) {
-      colorCols = [];
-      retailCol = -1;
-      for (let c = 1; c < row.length; c++) {
-        const label = String(row[c] || '').trim();
-        if (!label) continue;
-        if (/giá\s*hãng/i.test(label)) {
-          retailCol = c;
-          break;
-        }
-        // Mỗi màu chiếm 4 cột: [New] [Gọi] [Active] [Gọi]
-        const key = 'c' + colorCols.length;
-        colorCols.push({
-          key: key,
-          name: label,
-          newCol: c,
-          newCallCol: c + 1,
-          actCol: c + 2,
-          actCallCol: c + 3,
-        });
-        c += 3;
-      }
+    // 1. Kiểm tra dòng tiêu đề màu (có thể nằm chung dòng tên máy hoặc nằm ngay dưới dòng tên máy)
+    const modelName = parseModelHeader_(colA);
+    const colorInfo = extractColorBlocks_(row);
+
+    if (modelName) {
       currentModel = {
-        id: colA.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        name: colA,
-        shortName: colA.replace(/^iPhone\s+/i, ''),
+        id: modelName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        name: modelName,
+        shortName: modelName.replace(/^iPhone\s+/i, ''),
         specs: ['Hoàng Phát 360', 'Thu cũ lên đời'],
         url: HP360_CONFIG.DOMAIN + '/collections/dien-thoai',
-        colors: colorCols.map(x => ({ key: x.key, name: x.name })),
+        colors: [],
         markets: [],
       };
       models.push(currentModel);
       currentMarket = null;
+      if (colorInfo) {
+        colorBlocks = colorInfo.blocks;
+        retailCol = colorInfo.retailCol;
+        currentModel.colors = colorBlocks.map(x => ({ key: x.key, name: x.name }));
+      }
       continue;
     }
 
     if (!currentModel) continue;
 
-    // 2. Dòng dung lượng (64GB, 128GB, 256GB, 512GB, 1TB, 2TB)
-    if (/^(64GB|128GB|256GB|512GB|1TB|2TB)$/i.test(colA)) {
-      if (!currentMarket) {
-        currentMarket = { id: 'default', label: 'Chính hãng', editions: ['New', 'Active'], rows: [] };
-        currentModel.markets.push(currentMarket);
-      }
-      const cells = {};
-      for (const col of colorCols) {
-        const pNew = toThousands_(row[col.newCol]);
-        const pAct = toThousands_(row[col.actCol]);
-        const newEntry = pNew ? [pNew, !isRedFont_(fontColors[r][col.newCol]), row[col.newCallCol] === true] : null;
-        const actEntry = pAct ? [pAct, !isRedFont_(fontColors[r][col.actCol]), row[col.actCallCol] === true] : null;
-        cells[col.key] = [newEntry, actEntry];
-      }
-      const retail = retailCol >= 0 ? toThousands_(row[retailCol]) : null;
-      currentMarket.rows.push({ cap: colA.toUpperCase(), retail: retail, cells: cells });
+    if (colorInfo) {
+      colorBlocks = colorInfo.blocks;
+      retailCol = colorInfo.retailCol;
+      currentModel.colors = colorBlocks.map(x => ({ key: x.key, name: x.name }));
       continue;
     }
 
-    // 3. Dòng tiêu đề phân loại thị trường (VN, Mỹ LL, ZA, Like New...)
-    const ed0 = colorCols.length ? String(row[colorCols[0].newCol] || 'New').trim() || 'New' : 'New';
-    const ed1 = colorCols.length ? String(row[colorCols[0].actCol] || 'Active').trim() || 'Active' : 'Active';
-    currentMarket = {
-      id: colA.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      label: (/^ZA/i.test(colA) && /18\s*Pro/i.test(currentModel.name)) ? 'ZA · 1 eSIM + 1 SIM VL' : colA,
-      editions: [ed0, ed1],
-      rows: [],
-    };
-    currentModel.markets.push(currentMarket);
+    if (!colorBlocks.length) continue;
+
+    // 2. Dòng dung lượng (64GB, 128GB, 256GB, 512GB, 1TB, 2TB)
+    if (/^(64|128|256|512)\s*GB$|^(1|2)\s*TB$/i.test(colA)) {
+      if (!currentMarket) {
+        // Tự suy luận offset cột giá trong khối màu đầu tiên nếu chưa có dòng phân loại
+        const b0 = colorBlocks[0];
+        const foundOffs = [];
+        for (let c = b0.startCol; c <= b0.endCol; c++) {
+          if (toThousands_(row[c]) !== null) foundOffs.push(c - b0.startCol);
+        }
+        edOffsets = foundOffs.length ? foundOffs.slice(0, 2) : [0];
+        currentMarket = {
+          id: 'default',
+          label: 'Chính hãng',
+          editions: edOffsets.length > 1 ? ['New', 'Active'] : ['Giá bán'],
+          rows: [],
+        };
+        currentModel.markets.push(currentMarket);
+      }
+
+      const cells = {};
+      for (const blk of colorBlocks) {
+        const entries = [];
+        for (let ei = 0; ei < currentMarket.editions.length; ei++) {
+          const off = edOffsets[ei] !== undefined ? edOffsets[ei] : ei * 2;
+          const pCol = blk.startCol + off;
+          if (pCol > blk.endCol || pCol >= row.length) {
+            entries.push(null);
+            continue;
+          }
+          const price = toThousands_(row[pCol]);
+          if (!price) {
+            entries.push(null);
+            continue;
+          }
+          const isRed = isRedHex_(fontColors[r][pCol]) || isRedHex_(bgColors[r][pCol]);
+          const callCol = pCol + 1;
+          const canCall = (callCol <= blk.endCol && callCol < row.length && row[callCol] === true);
+          entries.push([price, !isRed, canCall]);
+        }
+        cells[blk.key] = entries;
+      }
+
+      const retail = (retailCol >= 0 && retailCol < row.length) ? toThousands_(row[retailCol]) : null;
+      currentMarket.rows.push({
+        cap: colA.replace(/\s+/g, '').toUpperCase(),
+        retail: retail,
+        cells: cells,
+      });
+      continue;
+    }
+
+    // 3. Dòng tiêu đề phân loại thị trường (VD: "VN eSIM VL" | "New Seal" | "active online")
+    if (colA) {
+      const b0 = colorBlocks[0];
+      const subOffs = [];
+      const subLabels = [];
+      for (let c = b0.startCol; c <= b0.endCol; c++) {
+        const lbl = String(row[c] || '').trim();
+        if (lbl && !/^gọi$|^call$|^tồn$/i.test(lbl)) {
+          subOffs.push(c - b0.startCol);
+          subLabels.push(lbl);
+        }
+      }
+      if (subOffs.length > 0) {
+        edOffsets = subOffs.slice(0, 2);
+      } else {
+        edOffsets = [0, 2];
+      }
+      const editions = subLabels.length > 0 ? subLabels.slice(0, 2) : ['New', 'Active'];
+      const cleanLabel = (/^ZA/i.test(colA) && /18\s*Pro/i.test(currentModel.name)) ? 'ZA · 1 eSIM + 1 SIM VL' : colA;
+      currentMarket = {
+        id: normStr_(colA).replace(/[^a-z0-9]+/g, '-'),
+        label: cleanLabel,
+        editions: editions,
+        rows: [],
+      };
+      currentModel.markets.push(currentMarket);
+    }
   }
 
   return models.filter(m => m.markets.some(mk => mk.rows.length > 0));
