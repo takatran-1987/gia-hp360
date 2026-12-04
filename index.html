@@ -1989,10 +1989,15 @@
               const st = resolveColorStyle(c.name, b);
               return { ...st, ...c };
             });
-            const markets = (m.markets || []).map((mk, idx) => ({
-              ...mk,
-              id: normalizeMarketId(mk.label, mk.id) + (idx > 0 ? '' : ''),
-            }));
+            const seenMk = {};
+            const markets = (m.markets || []).map((mk, idx) => {
+              const baseId = normalizeMarketId(mk.label, mk.id);
+              seenMk[baseId] = (seenMk[baseId] || 0) + 1;
+              return {
+                ...mk,
+                id: seenMk[baseId] > 1 ? (baseId + '-' + seenMk[baseId]) : baseId,
+              };
+            });
             return {
               ...m,
               id: (b && normKey(b.name) === normKey(m.name)) ? b.id : m.id,
@@ -2028,7 +2033,7 @@
 
           if (!MODELS.some(m => m.id === state.modelId)) state.modelId = MODELS[0].id;
           render();
-          if (!silent) showToast('Đã đồng bộ live từ BẢNG GIÁ 360 lúc ' + (payload.updatedAt || 'vừa xong'));
+          if (!silent) { const c = payload.counts; showToast(c ? `Đã đồng bộ: ${c.iphone} iPhone · ${c.ipad} iPad · ${c.samsung} Samsung (${payload.updatedAt || ''})` : ('Đã đồng bộ live lúc ' + (payload.updatedAt || 'vừa xong'))); }
         }
       } catch (err) {
         if (!silent) showToast('Không kết nối được Sheet API: ' + err.message);
