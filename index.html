@@ -1033,6 +1033,36 @@
         ]
       },
       {
+        id: 'ipad-air-m4-13',
+        category: 'ipad',
+        name: 'iPad Air 8 M4 13"',
+        shortName: 'Air 8 M4 13"',
+        img: './assets/ipad-air-m4-tim.webp',
+        specs: ['Màn 13" Retina', 'Chip Apple M4'],
+        url: 'https://hoangphat360.vn/products/ipad-air-m4-13-128gb-5g-nhap-khau',
+        colors: [
+          { key: 'xam', img: './assets/ipad-air-m4-xam.webp', name: 'Xám', hex: '#475569', gradDark: 'linear-gradient(145deg, rgba(71,85,105,0.58) 0%, rgba(15,23,42,0.88) 100%)', gradLight: 'linear-gradient(165deg, #dbe3ee 0%, #f1f5f9 42%, #ffffff 100%)' },
+          { key: 'xanh', img: './assets/ipad-air-m4-xanh.webp', name: 'Xanh', hex: '#7dd3fc', gradDark: 'linear-gradient(145deg, rgba(56,189,248,0.45) 0%, rgba(15,35,66,0.88) 100%)', gradLight: 'linear-gradient(165deg, #d8f1fe 0%, #f0f9ff 42%, #ffffff 100%)' },
+          { key: 'tim', img: './assets/ipad-air-m4-tim.webp', name: 'Tím', hex: '#c4b5fd', gradDark: 'linear-gradient(145deg, rgba(167,139,250,0.46) 0%, rgba(42,24,72,0.88) 100%)', gradLight: 'linear-gradient(165deg, #ede9fe 0%, #f5f3ff 42%, #ffffff 100%)' },
+          { key: 'sao', img: './assets/ipad-air-m4-sao.webp', name: 'Ánh Sao', hex: '#f5ebd6', gradDark: 'linear-gradient(145deg, rgba(212,175,55,0.42) 0%, rgba(56,42,14,0.88) 100%)', gradLight: 'linear-gradient(165deg, #f8ecc9 0%, #fdf9eb 42%, #ffffff 100%)' },
+        ],
+        markets: [
+          {
+            id: 'wifi', label: 'WiFi', editions: ['Nhập khẩu', 'Chính hãng'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xam: [[22500, true, false], null], xanh: [[22500, true, false], null], tim: [[22500, true, false], null], sao: [[22500, true, false], null] } },
+              { cap: '256GB', retail: null, cells: { xam: [[25500, true, false], null], xanh: [[25500, false, true], null], tim: [[25500, true, false], null], sao: [[25500, false, true], null] } },
+            ]
+          },
+          {
+            id: '5g', label: 'WiFi + 5G', editions: ['Nhập khẩu', 'Chính hãng'],
+            rows: [
+              { cap: '128GB', retail: null, cells: { xam: [[26500, true, false], null], xanh: [[26500, true, false], null], tim: [[26500, false, true], null], sao: [[26500, false, true], null] } },
+            ]
+          }
+        ]
+      },
+      {
         id: 'ipad-gen-11',
         category: 'ipad',
         name: 'iPad Gen 11',
@@ -1788,8 +1818,16 @@
       return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
     }
 
-    function findBuiltinModel(name) {
+    function findBuiltinModel(name, category) {
       const nk = normKey(name);
+      const exact = BUILTIN_CATALOG.find(b => (b.category || 'iphone') === (category || 'iphone') && (normKey(b.name) === nk || normKey(b.shortName) === nk));
+      if (exact) return exact;
+      if (category === 'ipad') {
+        if (/pro/.test(nk)) return BUILTIN_CATALOG.find(b => b.id === (/11/.test(nk) ? 'ipad-pro-m5-11' : 'ipad-pro-m5-13'));
+        if (/air/.test(nk)) return BUILTIN_CATALOG.find(b => b.id === (/13/.test(nk) ? 'ipad-air-m4-13' : 'ipad-air-m4-11'));
+        if (/mini/.test(nk)) return BUILTIN_CATALOG.find(b => b.id === 'ipad-mini-8');
+        if (/gen|a16/.test(nk)) return BUILTIN_CATALOG.find(b => b.id === 'ipad-gen-11');
+      }
       return BUILTIN_CATALOG.find(b => normKey(b.name) === nk || normKey(b.shortName) === nk);
     }
 
@@ -1812,6 +1850,8 @@
     function normalizeMarketId(label, rawId) {
       const l = normKey(label);
       if (/like new|99|cu|used/.test(l)) return 'likenew';
+      if (/5g|4g|lte|cellular/.test(l)) return '5g';
+      if (/wifi/.test(l)) return 'wifi';
       if (/^za\b/.test(l)) return 'za';
       if (/\bll\b|my/.test(l)) return 'll';
       if (/\bvn\b|chinh hang/.test(l)) return 'vn';
@@ -1831,31 +1871,44 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const payload = await res.json();
         if (Array.isArray(payload.models) && payload.models.length > 0) {
-          const keptOtherCats = BUILTIN_CATALOG.filter(m => (m.category || 'iphone') !== 'iphone');
-          const liveIphones = payload.models.map(m => {
-            const b = findBuiltinModel(m.name);
+          const liveMapped = payload.models.map(m => {
+            const cat = m.category || (/ipad/i.test(m.name || '') ? 'ipad' : 'iphone');
+            const b = findBuiltinModel(m.name, cat);
             const colors = (m.colors || []).map(c => {
               const st = resolveColorStyle(c.name, b);
               return { ...st, ...c };
             });
-            const markets = (m.markets || []).map(mk => ({
+            const markets = (m.markets || []).map((mk, idx) => ({
               ...mk,
-              id: normalizeMarketId(mk.label, mk.id),
+              id: normalizeMarketId(mk.label, mk.id) + (idx > 0 ? '' : ''),
             }));
             return {
               ...m,
-              id: b ? b.id : m.id,
-              category: 'iphone',
-              specs: b ? b.specs : (m.specs || ['Hoàng Phát 360']),
+              id: (b && normKey(b.name) === normKey(m.name)) ? b.id : m.id,
+              category: cat,
+              specs: (b && normKey(b.name) === normKey(m.name)) ? b.specs : (m.specs || ['Hoàng Phát 360']),
               url: b ? b.url : m.url,
-              img: (b && b.img) || (colors[1]?.img || colors[0]?.img || './assets/do.webp'),
+              img: (b && b.img) || (colors[0]?.img || './assets/do.webp'),
               colors,
               markets,
             };
           });
+
+          const hasLiveIphone = liveMapped.some(m => m.category === 'iphone');
+          const hasLiveIpad = liveMapped.some(m => m.category === 'ipad');
+
           MODELS.length = 0;
-          liveIphones.forEach(m => MODELS.push(m));
-          keptOtherCats.forEach(m => MODELS.push(m));
+          if (hasLiveIphone) {
+            liveMapped.filter(m => m.category === 'iphone').forEach(m => MODELS.push(m));
+          } else {
+            BUILTIN_CATALOG.filter(m => (m.category || 'iphone') === 'iphone').forEach(m => MODELS.push(m));
+          }
+          if (hasLiveIpad) {
+            liveMapped.filter(m => m.category === 'ipad').forEach(m => MODELS.push(m));
+          } else {
+            BUILTIN_CATALOG.filter(m => m.category === 'ipad').forEach(m => MODELS.push(m));
+          }
+
           if (!MODELS.some(m => m.id === state.modelId)) state.modelId = MODELS[0].id;
           render();
           if (!silent) showToast('Đã đồng bộ live từ BẢNG GIÁ 360 lúc ' + (payload.updatedAt || 'vừa xong'));

@@ -1,14 +1,17 @@
 /**
  * ============================================================================
- * HOÀNG PHÁT 360 — API ĐỒNG BỘ TRỰC TIẾP TAB "iPhone" GỐC <-> gia.hoangphat360.vn (v3)
+ * HOÀNG PHÁT 360 — API ĐỒNG BỘ TRỰC TIẾP TAB "iPhone" + "iPad" <-> gia.hoangphat360.vn (v4)
  * ============================================================================
- * Đọc trực tiếp từ tab gốc "iPhone" (giá + màu chữ Đen/Đỏ hoặc nền Đỏ nhân viên
- * tô hằng ngày + ô tích Gọi hàng nếu có) và trả JSON cho gia.hoangphat360.vn.
+ * 1. Đọc trực tiếp từ tab gốc "iPhone" VÀ tab gốc "iPad" (giá + màu chữ Đen/Đỏ
+ *    hoặc nền Đỏ nhân viên tô hằng ngày + ô tích Gọi hàng nếu có).
+ * 2. Giữ nguyên thứ tự màu sắc từ trái qua phải như trên Google Sheet.
+ * 3. Đồng bộ giá tự động từ web Haravan (hoangphat360.vn) về tab "_Sync_Web".
  */
 
 const HP360_CONFIG = {
   DOMAIN: 'https://hoangphat360.vn',
-  SOURCE_SHEET: 'iPhone',
+  IPHONE_SHEET: 'iPhone',
+  IPAD_SHEET: 'iPad',
   SYNC_SHEET: '_Sync_Web',
   COLLECTIONS: [
     { handle: 'dien-thoai', group: 'iPhone' },
@@ -26,31 +29,30 @@ function onOpen() {
 }
 
 /**
- * Web App Endpoint: Trả JSON toàn bộ bảng giá trực tiếp từ tab gốc "iPhone"
+ * Web App Endpoint: Trả JSON bảng giá live từ cả tab gốc "iPhone" và tab gốc "iPad"
  */
 function doGet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(HP360_CONFIG.SOURCE_SHEET);
-  if (!sheet) {
-    return jsonResponse_({ error: 'Không tìm thấy tab ' + HP360_CONFIG.SOURCE_SHEET });
+  const allModels = [];
+
+  const iphoneSheet = ss.getSheetByName(HP360_CONFIG.IPHONE_SHEET);
+  if (iphoneSheet && iphoneSheet.getLastRow() >= 3) {
+    const r1 = iphoneSheet.getRange(1, 1, iphoneSheet.getLastRow(), iphoneSheet.getLastColumn());
+    const iphones = parseRawSheet_(r1.getValues(), r1.getFontColors(), r1.getBackgrounds(), 'iphone');
+    iphones.forEach(m => allModels.push(m));
   }
 
-  const lastRow = sheet.getLastRow();
-  const lastCol = sheet.getLastColumn();
-  if (lastRow < 3) {
-    return jsonResponse_({ models: [], updatedAt: formatNow_() });
+  const ipadSheet = ss.getSheetByName(HP360_CONFIG.IPAD_SHEET);
+  if (ipadSheet && ipadSheet.getLastRow() >= 3) {
+    const r2 = ipadSheet.getRange(1, 1, ipadSheet.getLastRow(), ipadSheet.getLastColumn());
+    const ipads = parseRawSheet_(r2.getValues(), r2.getFontColors(), r2.getBackgrounds(), 'ipad');
+    ipads.forEach(m => allModels.push(m));
   }
 
-  const range = sheet.getRange(1, 1, lastRow, lastCol);
-  const values = range.getValues();
-  const fontColors = range.getFontColors();
-  const bgColors = range.getBackgrounds();
-
-  const models = parseRawIphoneSheet_(values, fontColors, bgColors);
   return jsonResponse_({
-    source: HP360_CONFIG.SOURCE_SHEET,
+    source: HP360_CONFIG.IPHONE_SHEET + ' + ' + HP360_CONFIG.IPAD_SHEET,
     updatedAt: formatNow_(),
-    models: models,
+    models: allModels,
   });
 }
 
@@ -64,9 +66,6 @@ function formatNow_() {
   return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM/yyyy');
 }
 
-/**
- * Nhận diện màu Đỏ (chữ đỏ hoặc tô nền đỏ/hồng) từ mã hex của Google Sheets
- */
 function isRedHex_(hex) {
   if (!hex || typeof hex !== 'string') return false;
   const clean = hex.replace('#', '').trim().toLowerCase();
@@ -78,16 +77,12 @@ function isRedHex_(hex) {
   return r >= 120 && (r - g) >= 35 && (r - b) >= 35;
 }
 
-/**
- * Chuẩn hoá giá về đơn vị nghìn đồng (VD: 39990000 -> 39990, 39.99 -> 39990, "39.990" -> 39990)
- */
 function toThousands_(val) {
   if (val === null || val === undefined || val === '' || typeof val === 'boolean') return null;
   let n = val;
   if (typeof val === 'string') {
     const cleaned = val.trim().replace(/[₫đ\s]/gi, '');
     if (!cleaned || !/\d/.test(cleaned)) return null;
-    // Nếu dạng "39.990" hoặc "39,990" hoặc "39.990.000"
     if (/^\d{1,3}([.,]\d{3})+$/.test(cleaned)) {
       n = Number(cleaned.replace(/[.,]/g, ''));
     } else {
@@ -112,16 +107,28 @@ function normStr_(s) {
 }
 
 /**
- * Nhận diện tên đời máy từ cột A (hỗ trợ cả viết tắt như "18pm", "16p", "14pm" lẫn tên đầy đủ)
+ * Nhận diện tên đời máy từ cột A cho cả iPhone và iPad (kể cả khi có ngoặc thông số)
  */
-function parseModelHeader_(raw) {
+function parseModelHeader_(raw, category) {
   const s = String(raw || '').trim();
   if (!s) return null;
-  if (/^(64|128|256|512)\s*GB$|^(1|2)\s*TB$/i.test(s)) return null;
-  const n = normStr_(s);
-  if (/^(vn|ll|za|zp|ch|jp|kh|my|like new|likenew|99|cu|new|active|dung luong|mau|gia|note|ghi chu)/.test(n)) return null;
+  if (/^(32|64|128|256|512)\s*GB$|^(1|2)\s*TB(\s*NANO)?$/i.test(s)) return null;
 
-  // Dạng viết tắt: 18pm, 17pm, 16pm, 15pm, 14pm, 13pm, 12pm, 11pm, 18p, 17p, 16p...
+  const base = s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const n = normStr_(base);
+  if (!n) return null;
+  if (/^(vn|ll|za|zp|ch|jp|kh|my|sing|singapor|nhap khau|chinh hang|like new|likenew|99|cu|new|active|wifi|5g|4g|lte|cellular|dung luong|mau|gia|note|ghi chu)/.test(n)) return null;
+
+  if (category === 'ipad') {
+    // Nhận diện mọi dòng iPad: Pro M5/M4/M2/M1 11"/13"/12.9", Air 8 M4 / Air 7 M3 / Air 6 M2 / Air 5, Gen 11/10/9, Mini 8/7/6
+    if (/ipad|pro\s*m\d|air\s*\d|air\s*m\d|gen\s*\d|mini\s*\d/i.test(n)) {
+      const cleaned = base.replace(/^ipad\s*/i, '').trim();
+      return 'iPad ' + cleaned;
+    }
+    return null;
+  }
+
+  // iPhone
   let m = n.match(/^(?:iphone\s*)?(1[1-9])\s*(pm|pro\s*max)$/i);
   if (m) return 'iPhone ' + m[1] + ' Pro Max';
 
@@ -139,15 +146,16 @@ function parseModelHeader_(raw) {
 
   if (/^(?:iphone\s*)?duo$/i.test(n)) return 'iPhone Duo';
   if (/^(?:iphone\s*)?(17\s*)?air$/i.test(n)) return 'iPhone Air';
-  if (/^iphone\s+/i.test(s)) return s.replace(/\s+/g, ' ');
+  if (/^(?:iphone\s*)?(xs\s*max|xs|xr|se(\s*\d*)?)$/i.test(n)) return 'iPhone ' + base.replace(/^iphone\s*/i, '').trim();
+  if (/^iphone\s+/i.test(base)) return base;
   return null;
 }
 
 /**
- * Kiểm tra xem 1 dòng có phải dòng tiêu đề màu sắc hay không (VD: Đỏ | XANH | BẠC | ĐEN)
+ * Quét tiêu đề cột màu sắc từ trái qua phải (cột B trở đi)
  */
 function extractColorBlocks_(row) {
-  const COLOR_RE = /(den|do|xanh|bac|trang|cam|tim|vang|hong|titan|sa mac|tu nhien|xam|anh sao|midnight|starlight|gold|silver|blue|black|white|purple|red|green|pink|yellow|natural|desert|graphite|night|star)/i;
+  const COLOR_RE = /(den|do|xanh|bac|trang|cam|tim|vang|hong|titan|sa mac|tu nhien|xam|anh sao|midnight|starlight|gold|silver|blue|black|white|purple|red|green|pink|yellow|natural|desert|graphite|night|star|gray|grey)/i;
   const blocks = [];
   let retailCol = -1;
 
@@ -159,7 +167,7 @@ function extractColorBlocks_(row) {
       retailCol = c;
       continue;
     }
-    if (COLOR_RE.test(n) && !/new|active|seal|99|like|esim|sim|vn|ll|za/.test(n)) {
+    if (COLOR_RE.test(n) && !/new|active|seal|99|like|esim|sim|vn|ll|za|wifi|5g/.test(n)) {
       blocks.push({ key: 'c' + blocks.length, name: raw, startCol: c, endCol: row.length - 1 });
     }
   }
@@ -180,36 +188,43 @@ function extractColorBlocks_(row) {
 }
 
 /**
- * Đọc động toàn bộ bố cục tab gốc "iPhone" (hỗ trợ mọi số cột/màu, tên viết tắt, màu chữ & nền Đỏ)
+ * Đọc động toàn bộ bố cục tab gốc ("iPhone" hoặc "iPad")
  */
-function parseRawIphoneSheet_(values, fontColors, bgColors) {
+function parseRawSheet_(values, fontColors, bgColors, category) {
   const models = [];
   let currentModel = null;
   let currentMarket = null;
   let colorBlocks = [];
   let retailCol = -1;
-  let edOffsets = [0, 2]; // Mặc định offset trong mỗi khối màu
+  let edOffsets = [0, 2];
 
   for (let r = 0; r < values.length; r++) {
     const row = values[r];
     const colA = String(row[0] || '').trim();
 
-    // 1. Kiểm tra dòng tiêu đề màu (có thể nằm chung dòng tên máy hoặc nằm ngay dưới dòng tên máy)
-    const modelName = parseModelHeader_(colA);
+    const modelName = parseModelHeader_(colA, category);
     const colorInfo = extractColorBlocks_(row);
 
     if (modelName) {
+      // Lấy thông số trong ngoặc (nếu có) làm fallback specs
+      const parenM = colA.match(/\(([^)]+)\)/);
+      const fallbackSpecs = parenM ? [parenM[1].trim()] : ['Hoàng Phát 360'];
+
       currentModel = {
-        id: modelName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        id: (category === 'ipad' ? 'ipad-' : '') + normStr_(modelName).replace(/[^a-z0-9]+/g, '-'),
+        category: category,
         name: modelName,
-        shortName: modelName.replace(/^iPhone\s+/i, ''),
-        specs: ['Hoàng Phát 360', 'Thu cũ lên đời'],
-        url: HP360_CONFIG.DOMAIN + '/collections/dien-thoai',
+        shortName: modelName.replace(/^(iPhone|iPad)\s+/i, ''),
+        specs: fallbackSpecs,
+        url: HP360_CONFIG.DOMAIN + (category === 'ipad' ? '/collections/ipad' : '/collections/dien-thoai'),
         colors: [],
         markets: [],
       };
       models.push(currentModel);
       currentMarket = null;
+      colorBlocks = [];
+      retailCol = -1;
+
       if (colorInfo) {
         colorBlocks = colorInfo.blocks;
         retailCol = colorInfo.retailCol;
@@ -227,12 +242,11 @@ function parseRawIphoneSheet_(values, fontColors, bgColors) {
       continue;
     }
 
-    if (!colorBlocks.length) continue;
+    // Dòng dung lượng (32GB, 64GB, 128GB, 256GB, 512GB, 1TB, 2TB, 2TB Nano)
+    if (/^(32|64|128|256|512)\s*GB$|^(1|2)\s*TB(\s*NANO)?$/i.test(colA)) {
+      if (!colorBlocks.length) continue;
 
-    // 2. Dòng dung lượng (64GB, 128GB, 256GB, 512GB, 1TB, 2TB)
-    if (/^(64|128|256|512)\s*GB$|^(1|2)\s*TB$/i.test(colA)) {
       if (!currentMarket) {
-        // Tự suy luận offset cột giá trong khối màu đầu tiên nếu chưa có dòng phân loại
         const b0 = colorBlocks[0];
         const foundOffs = [];
         for (let c = b0.startCol; c <= b0.endCol; c++) {
@@ -240,9 +254,9 @@ function parseRawIphoneSheet_(values, fontColors, bgColors) {
         }
         edOffsets = foundOffs.length ? foundOffs.slice(0, 2) : [0];
         currentMarket = {
-          id: 'default',
-          label: 'Chính hãng',
-          editions: edOffsets.length > 1 ? ['New', 'Active'] : ['Giá bán'],
+          id: category === 'ipad' ? 'wifi' : 'default',
+          label: category === 'ipad' ? 'WiFi' : 'Chính hãng',
+          editions: edOffsets.length > 1 ? (category === 'ipad' ? ['Nhập khẩu', 'Chính hãng'] : ['New', 'Active']) : ['Giá bán'],
           rows: [],
         };
         currentModel.markets.push(currentMarket);
@@ -273,15 +287,15 @@ function parseRawIphoneSheet_(values, fontColors, bgColors) {
 
       const retail = (retailCol >= 0 && retailCol < row.length) ? toThousands_(row[retailCol]) : null;
       currentMarket.rows.push({
-        cap: colA.replace(/\s+/g, '').toUpperCase(),
+        cap: colA.replace(/\s+/g, ' ').toUpperCase(),
         retail: retail,
         cells: cells,
       });
       continue;
     }
 
-    // 3. Dòng tiêu đề phân loại thị trường (VD: "VN eSIM VL" | "New Seal" | "active online")
-    if (colA) {
+    // Dòng tiêu đề phân loại thị trường / kết nối (VD: "VN (X) ESIM + VL", "WiFi", "5G", "Like New"...)
+    if (colA && colorBlocks.length) {
       const b0 = colorBlocks[0];
       const subOffs = [];
       const subLabels = [];
@@ -292,12 +306,8 @@ function parseRawIphoneSheet_(values, fontColors, bgColors) {
           subLabels.push(lbl);
         }
       }
-      if (subOffs.length > 0) {
-        edOffsets = subOffs.slice(0, 2);
-      } else {
-        edOffsets = [0, 2];
-      }
-      const editions = subLabels.length > 0 ? subLabels.slice(0, 2) : ['New', 'Active'];
+      edOffsets = subOffs.length > 0 ? subOffs.slice(0, 2) : [0, 2];
+      const editions = subLabels.length > 0 ? subLabels.slice(0, 2) : (category === 'ipad' ? ['Nhập khẩu', 'Chính hãng'] : ['New', 'Active']);
       const cleanLabel = (/^ZA/i.test(colA) && /18\s*Pro/i.test(currentModel.name)) ? 'ZA · 1 eSIM + 1 SIM VL' : colA;
       currentMarket = {
         id: normStr_(colA).replace(/[^a-z0-9]+/g, '-'),
