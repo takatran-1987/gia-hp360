@@ -141,7 +141,7 @@ function parseIphoneV2Sheet_(values, fontColors) {
         id: colA.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
         name: colA,
         shortName: colA.replace(/^iPhone\s+/i, ''),
-        specs: ['Hoàng Phát 360', 'BH 1 đổi 1', 'Thu cũ lên đời'],
+        specs: ['Hoàng Phát 360', 'Thu cũ lên đời'],
         url: HP360_CONFIG.DOMAIN + '/collections/dien-thoai',
         colors: colorCols.map(x => ({ key: x.key, name: x.name })),
         markets: [],
