@@ -1279,6 +1279,7 @@
     const state = {
       modelId: '18pm',
       marketId: 'vn',
+      samsungSeries: 's',
       theme: (function(){ try { return localStorage.getItem('hp360_theme') || 'dark'; } catch(e){ return 'dark'; } })(),
       sellableOnly: false,
       editMode: false,
@@ -1325,6 +1326,166 @@
 
     function applyTheme() {
       const isLight = state.theme === 'light';
+
+      const activeCategory = model.category || 'iphone';
+      if (activeCategory === 'samsung') {
+        const allSams = MODELS.filter(m => (m.category || 'iphone') === 'samsung');
+        const activeSeriesTab = SAMSUNG_SERIES_TABS.find(t => t.id === state.samsungSeries) || SAMSUNG_SERIES_TABS[0];
+        const seriesListModels = state.samsungSeries === 'all'
+          ? allSams
+          : allSams.filter(m => getSamsungSeriesKey(m) === state.samsungSeries);
+        const visibleModels = seriesListModels.length ? seriesListModels : allSams;
+
+        document.getElementById('heroImg').src = visibleModels[0]?.img || model.img;
+        document.getElementById('heroTitle').textContent = 'Samsung · ' + activeSeriesTab.label;
+        document.getElementById('heroSpecs').innerHTML = [
+          `${visibleModels.length} dòng máy`,
+          'Chính hãng VN'
+        ].map(s => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isLight ? 'bg-slate-100 text-slate-700 border border-slate-200/80' : 'bg-white/10 text-slate-200 border border-white/10'}">${s}</span>`).join('');
+
+        const mTabsEl = document.getElementById('marketTabs');
+        mTabsEl.innerHTML = SAMSUNG_SERIES_TABS.map(st => {
+          const cnt = st.id === 'all' ? allSams.length : allSams.filter(m => getSamsungSeriesKey(m) === st.id).length;
+          if (cnt === 0 && st.id !== 'all') return '';
+          const act = st.id === state.samsungSeries;
+          return `<button type="button" data-sam-series="${st.id}" class="sam-series-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+            act
+              ? (isLight ? 'bg-slate-900 text-white shadow-sm' : 'bg-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)]')
+              : (isLight ? 'bg-white/80 text-slate-700 border border-slate-200 hover:bg-white' : 'bg-white/8 text-slate-200 border border-white/12 hover:bg-white/15')
+          }">${st.label} <span class="opacity-70 ml-0.5">(${cnt})</span></button>`;
+        }).join('');
+        mTabsEl.querySelectorAll('.sam-series-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.samsungSeries = btn.dataset.samSeries;
+            const first = state.samsungSeries === 'all' ? allSams[0] : allSams.find(m => getSamsungSeriesKey(m) === state.samsungSeries);
+            if (first) state.modelId = first.id;
+            render();
+          });
+        });
+
+        const q = (state.search || '').trim().toLowerCase();
+        const neutralCardBg = isLight
+          ? 'linear-gradient(165deg, #ffffff 0%, #f8fafc 100%)'
+          : 'linear-gradient(145deg, rgba(16,24,44,0.84) 0%, rgba(9,14,26,0.94) 100%)';
+
+        const blocksHtml = visibleModels.map(m => {
+          const mk = m.markets[0];
+          if (!mk) return '';
+          const rows = mk.rows.filter(row => {
+            if (q && !m.name.toLowerCase().includes(q) && !row.cap.toLowerCase().includes(q) && !m.colors.some(c => c.name.toLowerCase().includes(q))) return false;
+            if (state.sellableOnly) {
+              return m.colors.some(c => (row.cells[c.key] || []).some(e => e && (e[1] || e[2])));
+            }
+            return true;
+          });
+          if (!rows.length) return '';
+
+          let inC = 0, outC = 0;
+          rows.forEach(r => m.colors.forEach(c => (r.cells[c.key] || []).forEach(e => { if (e) { if (e[1]) inC++; else outC++; } })));
+          const hasRet = rows.some(r => r.retail);
+          const serKey = getSamsungSeriesKey(m);
+          const accentBar = serKey === 's' ? 'bg-blue-600' : (serKey === 'z' ? 'bg-indigo-600' : (serKey === 'tab' ? 'bg-teal-600' : 'bg-sky-700'));
+
+          const colorCols = m.colors.map(col => {
+            const cardBg = isLight ? col.gradLight : col.gradDark;
+            const rowsHtml = rows.map(row => {
+              const pair = row.cells[col.key] || [null, null];
+              const tiles = mk.editions.map((_, eIdx) => {
+                const entry = pair[eIdx];
+                if (!entry) return `<div class="h-[44px] rounded-xl border border-dashed ${isLight ? 'border-slate-200/70' : 'border-white/10'} opacity-25"></div>`;
+                const [price, inStock, canCall] = entry;
+                if (state.sellableOnly && !inStock && !canCall) return `<div class="h-[44px] rounded-xl border border-dashed ${isLight ? 'border-slate-200/70' : 'border-white/10'} opacity-15"></div>`;
+                const tileCls = inStock
+                  ? (isLight ? 'bg-white/95 hover:bg-white border-slate-300/75 text-slate-900' : 'bg-white/12 hover:bg-white/20 border-white/20 text-white')
+                  : (isLight ? 'bg-rose-50/95 hover:bg-rose-100 border-rose-300/80 text-red-600' : 'bg-rose-500/20 hover:bg-rose-500/30 border-rose-400/35 text-rose-300');
+                return `<button type="button" data-mid="${m.id}" data-cap="${row.cap}" data-col="${col.key}" data-e="${eIdx}" class="sku-btn sku-tile h-[44px] w-full rounded-xl border px-1.5 flex flex-col items-center justify-center cursor-pointer ${tileCls}"><span class="text-[13.5px] font-extrabold tabular tracking-tight leading-none">${fmtShort(price)}</span></button>`;
+              }).join('');
+              return `<div class="grid ${mk.editions.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5">${tiles}</div>`;
+            }).join('');
+
+            return `
+              <article class="glass-card flex-1 min-w-[178px] flex flex-col" style="background:${cardBg}">
+                <div class="h-[46px] px-3 flex items-center justify-center gap-1.5 border-b ${isLight ? 'border-slate-200/70' : 'border-white/12'}">
+                  <span class="swatch-dot" style="background:${col.hex}"></span>
+                  <h3 class="text-[13px] font-extrabold tracking-tight truncate">${col.name}</h3>
+                </div>
+                <div class="h-[24px] px-2 grid ${mk.editions.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5 items-center text-[9.5px] font-bold uppercase tracking-wider opacity-65 border-b ${isLight ? 'border-slate-200/60 bg-slate-50/60' : 'border-white/10 bg-black/15'}">
+                  ${mk.editions.map(ed => `<div class="text-center">${ed}</div>`).join('')}
+                </div>
+                <div class="p-2 space-y-1.5 flex-1">${rowsHtml}</div>
+              </article>
+            `;
+          }).join('');
+
+          const capCol = `
+            <div class="glass-card w-[112px] shrink-0 flex flex-col sticky left-0 z-20" style="background:${neutralCardBg}">
+              <div class="h-[46px] px-2 flex items-center justify-center text-center border-b ${isLight ? 'border-slate-200/80' : 'border-white/10'}">
+                <span class="text-[10px] font-bold uppercase tracking-wider opacity-65">Phiên bản</span>
+              </div>
+              <div class="h-[24px] border-b ${isLight ? 'border-slate-200/60 bg-slate-50/70' : 'border-white/10 bg-white/[0.03]'} flex items-center justify-center text-[9.5px] font-semibold uppercase opacity-50">RAM / ROM</div>
+              <div class="p-2 space-y-1.5 flex-1">
+                ${rows.map(row => `<div class="h-[44px] flex items-center justify-center font-bold text-[11.5px] tabular text-center leading-tight px-1">${row.cap}</div>`).join('')}
+              </div>
+            </div>
+          `;
+
+          const retCol = hasRet ? `
+            <div class="glass-card w-[86px] shrink-0 flex flex-col" style="background:${neutralCardBg}">
+              <div class="h-[46px] px-2 flex items-center justify-center text-center border-b ${isLight ? 'border-slate-200/80' : 'border-white/10'}">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-500">Giá hãng</span>
+              </div>
+              <div class="h-[24px] border-b ${isLight ? 'border-slate-200/60 bg-slate-50/70' : 'border-white/10 bg-white/[0.03]'} flex items-center justify-center text-[9.5px] font-semibold uppercase opacity-50">Niêm yết</div>
+              <div class="p-2 space-y-1.5 flex-1">
+                ${rows.map(row => `<div class="h-[44px] flex items-center justify-center text-xs font-bold opacity-75 tabular">${row.retail ? fmtShort(row.retail) : ''}</div>`).join('')}
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <div id="sam-card-${m.id}" class="mb-5">
+              <div class="flex items-center justify-between gap-2 mb-2 px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-5 rounded-full ${accentBar}"></span>
+                  <h2 class="text-base sm:text-lg font-extrabold tracking-tight">${m.name}</h2>
+                </div>
+                <span class="text-[11px] font-semibold opacity-70 tabular">${inC} sẵn · ${outC} hết</span>
+              </div>
+              <div class="flex gap-2.5 overflow-x-auto pb-1 items-stretch">
+                ${capCol}
+                ${colorCols}
+                ${retCol}
+              </div>
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        const gridEl = document.getElementById('cardsGrid');
+        gridEl.innerHTML = blocksHtml || `<div class="glass-card p-10 text-center opacity-70 text-sm">Không có sản phẩm Samsung phù hợp bộ lọc.</div>`;
+
+        gridEl.querySelectorAll('.sku-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetModel = MODELS.find(x => x.id === btn.dataset.mid) || model;
+            const targetMk = targetModel.markets[0];
+            const row = targetMk.rows.find(r => r.cap === btn.dataset.cap);
+            const col = targetModel.colors.find(c => c.key === btn.dataset.col);
+            const eIdx = Number(btn.dataset.e);
+            const entry = row.cells[col.key][eIdx];
+            if (state.editMode) {
+              entry[1] = !entry[1];
+              render();
+              showToast(`${targetModel.shortName} ${row.cap} · ${col.name}: ${entry[1] ? 'Sẵn hàng' : 'Hết sẵn (Đỏ)'}`);
+            } else {
+              state.activeSku = { model: targetModel, market: targetMk, row, col, eIdx, entry };
+              openQuoteModal();
+            }
+          });
+        });
+
+        // Render bottom dock & picker modal (shared logic)
+        renderDockAndPicker(model, isLight);
+        return;
+      }
+
       document.body.classList.remove('theme-purple', 'theme-amber', 'theme-light');
       if (isLight) document.body.classList.add('theme-light');
       const dBtn = document.getElementById('themeDarkBtn');
@@ -1338,6 +1499,22 @@
       }
       try { localStorage.setItem('hp360_theme', state.theme); } catch(e) {}
     }
+
+
+    function getSamsungSeriesKey(m) {
+      const n = String(m.name || m.shortName || '').toLowerCase();
+      if (/\btab\b/.test(n)) return 'tab';
+      if (/fold|flip/.test(n)) return 'z';
+      if (/\bs\s*\d|\bs2\d/.test(n)) return 's';
+      return 'a';
+    }
+    const SAMSUNG_SERIES_TABS = [
+      { id: 's', label: 'Galaxy S', badge: 'Flagship' },
+      { id: 'z', label: 'Galaxy Z Fold / Flip', badge: 'Gập' },
+      { id: 'a', label: 'Galaxy A / M', badge: 'Phổ thông' },
+      { id: 'tab', label: 'Galaxy Tab', badge: 'Tablet' },
+      { id: 'all', label: 'Tất cả Samsung', badge: 'All' },
+    ];
 
     function render() {
       applyTheme();
@@ -1506,9 +1683,8 @@
               </div>
             </div>
             <!-- Edition Sub-header -->
-            <div class="h-[28px] px-2 grid grid-cols-2 gap-1.5 items-center text-[10px] font-semibold uppercase tracking-wider opacity-65 border-b ${isLight ? 'border-slate-200/60 bg-slate-50/50' : 'border-white/10 bg-black/15'}">
-              <div class="text-center">${market.editions[0]}</div>
-              <div class="text-center">${market.editions[1]}</div>
+            <div class="h-[28px] px-2 grid ${market.editions.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5 items-center text-[10px] font-semibold uppercase tracking-wider opacity-65 border-b ${isLight ? 'border-slate-200/60 bg-slate-50/50' : 'border-white/10 bg-black/15'}">
+              ${market.editions.map(ed => `<div class="text-center">${ed || ''}</div>`).join('')}
             </div>
             <!-- Price Tiles -->
             <div class="p-2 space-y-2 flex-1">
@@ -1523,7 +1699,7 @@
         <div class="glass-card w-[92px] shrink-0 flex flex-col" style="background:${neutralCardBg}">
           <div class="h-[182px] px-2 flex flex-col items-center justify-end pb-4 text-center border-b ${isLight ? 'border-slate-200/80' : 'border-white/10'}">
             <span class="text-[10px] font-bold uppercase tracking-wider opacity-65">Giá hãng</span>
-            <span class="text-[10px] opacity-45 mt-1">Apple VN</span>
+            <span class="text-[10px] opacity-45 mt-1">${(model.category === "samsung") ? "Samsung VN" : "Apple VN"}</span>
           </div>
           <div class="h-[28px] border-b ${isLight ? 'border-slate-200/60 bg-slate-50/70' : 'border-white/10 bg-white/[0.03]'} flex items-center justify-center text-[10px] font-semibold uppercase tracking-wider opacity-50">
             Niêm yết
@@ -1613,6 +1789,10 @@
         });
       });
 
+      renderDockAndPicker(model, isLight);
+    }
+
+    function renderDockAndPicker(model, isLight) {
       // Category Switcher Dock (iPhone · iPad · MacBook · Watch · AirPods)
       const CATEGORIES = [
         { id: 'iphone', label: 'iPhone', icon: '📱' },
@@ -1628,12 +1808,21 @@
       function selectModel(mId) {
         state.modelId = mId;
         const nextModel = getCurrentModel();
+        if ((nextModel.category || 'iphone') === 'samsung') {
+          state.samsungSeries = getSamsungSeriesKey(nextModel);
+        }
         if (!nextModel.markets.some(x => x.id === state.marketId)) {
           state.marketId = nextModel.markets[0].id;
         }
         document.getElementById('pickerModal').classList.add('hidden');
         document.getElementById('searchDropdown').classList.add('hidden');
         render();
+        if ((nextModel.category || 'iphone') === 'samsung') {
+          setTimeout(() => {
+            const el = document.getElementById('sam-card-' + nextModel.id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 50);
+        }
       }
 
       const activeCat = getCategory(model);
